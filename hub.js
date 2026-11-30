@@ -34,6 +34,9 @@ const URL_IBAMA =
 
 const URL_SINTEGRA =
     "https://www.sintegra.gov.br/";
+	
+const URL_CAF =
+	"https://caf.mda.gov.br/";
 
 /* ==========================================
    CARREGAR LINKS
@@ -77,6 +80,9 @@ window.addEventListener(
 
         document.getElementById("link-sintegra").href =
             URL_SINTEGRA;
+			
+		document.getElementById("link-caf").href =
+			URL_CAF;
 
     }
 
