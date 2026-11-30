@@ -14,7 +14,8 @@ import {
     getDocs,
     doc,
     getDoc,
-    updateDoc
+    updateDoc,
+    deleteDoc
 }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -199,6 +200,47 @@ async function (
 };
 
 /* ==========================================
+   REMOVER USUÁRIO
+========================================== */
+
+window.removerUsuario =
+async function (uid) {
+
+    const confirmar =
+        confirm(
+            "Deseja realmente remover este usuário?"
+        );
+
+    if (!confirmar)
+        return;
+
+    try {
+
+        await deleteDoc(
+            doc(
+                db,
+                "usuarios",
+                uid
+            )
+        );
+
+        carregarUsuarios();
+
+    }
+
+    catch (erro) {
+
+        console.error(erro);
+
+        alert(
+            "Erro ao remover usuário."
+        );
+
+    }
+
+};
+
+/* ==========================================
    CARREGAR USUÁRIOS
 ========================================== */
 
@@ -348,71 +390,80 @@ async function carregarUsuarios() {
 
                 <td>
 
-                    <div class="acoes-admin">
+    <div class="acoes-admin">
 
-                        <button
-                            class="btn"
-                            onclick="alterarStatus(
-                                '${documento.id}',
-                                'ativo'
-                            )"
-                        >
-                            ✅ Ativar
-                        </button>
+        <button
+            class="btn btn-ativar"
+            onclick="alterarStatus(
+                '${documento.id}',
+                'ativo'
+            )"
+        >
+            ✅ Ativar
+        </button>
 
-                        <button
-                            class="btn btn-bloquear"
-                            onclick="alterarStatus(
-                                '${documento.id}',
-                                'inativo'
-                            )"
-                        >
-                            ⛔ Bloquear
-                        </button>
+        <button
+            class="btn btn-bloquear"
+            onclick="alterarStatus(
+                '${documento.id}',
+                'inativo'
+            )"
+        >
+            ⛔ Bloquear
+        </button>
 
-                        <button
-                            class="btn"
-                            onclick="alterarPlano(
-                                '${documento.id}',
-                                'trial'
-                            )"
-                        >
-                            🧪 Trial
-                        </button>
+        <button
+            class="btn btn-master"
+            onclick="alterarPerfil(
+                '${documento.id}',
+                'master'
+            )"
+        >
+            👑 Master
+        </button>
 
-                        <button
-                            class="btn"
-                            onclick="alterarPlano(
-                                '${documento.id}',
-                                'mensal'
-                            )"
-                        >
-                            💰 Mensal
-                        </button>
+        <button
+            class="btn btn-trial"
+            onclick="alterarPlano(
+                '${documento.id}',
+                'trial'
+            )"
+        >
+            🧪 Trial
+        </button>
 
-                        <button
-                            class="btn"
-                            onclick="alterarPlano(
-                                '${documento.id}',
-                                'anual'
-                            )"
-                        >
-                            📅 Anual
-                        </button>
+        <button
+            class="btn btn-anual"
+            onclick="alterarPlano(
+                '${documento.id}',
+                'anual'
+            )"
+        >
+            📅 Anual
+        </button>
 
-                        <button
-                            class="btn"
-                            onclick="alterarPerfil(
-                                '${documento.id}',
-                                'master'
-                            )"
-                        >
-                            👑 Master
-                        </button>
+        <button
+            class="btn btn-mensal"
+            onclick="alterarPlano(
+                '${documento.id}',
+                'mensal'
+            )"
+        >
+            📆 Mensal
+        </button>
 
-                    </div>
+        <button
+            class="btn btn-remover"
+            onclick="removerUsuario(
+                '${documento.id}'
+            )"
+        >
+            🗑 Remover
+        </button>
 
-                </td>
+    </div>
+
+</td>
 
             `;
 
