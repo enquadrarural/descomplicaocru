@@ -335,21 +335,36 @@ main {
    FORMULÁRIO
 ========================== */
 
-form label {
-  font-weight: 500;
-  margin-bottom: 4px;
-  display: block;
-  font-size: 14px;
+form label,
+label {
+
+    display: block;
+
+    margin-bottom: 6px;
+
+    font-weight: 600;
+
+    color: #2f3e2f;
+
 }
 
-form input,
-form select {
-  width: 100%;
-  padding: 8px;
-  border: 1px solid #c8d6c8;
-  border-radius: 6px;
-  font-size: 14px;
-  background: #f9fdf9;
+.grid input,
+.grid select {
+
+    width: 100%;
+
+    height: 42px;
+
+    padding: 8px 12px;
+
+    border: 1px solid #c8d6c8;
+
+    border-radius: 6px;
+
+    font-size: 14px;
+
+    background: #ffffff;
+
 }
 
 /* ==========================
@@ -357,9 +372,17 @@ form select {
 ========================== */
 
 .grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 12px;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(260px, 1fr)
+        );
+
+    gap: 18px;
+
 }
 
 /* ==========================

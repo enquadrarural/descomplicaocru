@@ -132,98 +132,179 @@
                     Dados da Operação
                 </h2>
 
-                <div class="grid">
+<div class="grid">
 
-                    <div>
+    <div>
 
-                        <label>
-                            Programa
-                        </label>
+        <label>
+            Programa
+        </label>
 
-                        <select id="programa">
+        <select id="programa">
 
-                            <option>
-                                Pronaf
-                            </option>
+            <option>
+                Pronaf
+            </option>
 
-                            <option>
-                                Pronamp
-                            </option>
+            <option>
+                Pronamp
+            </option>
 
-                            <option>
-                                Investimento
-                            </option>
+            <option>
+                Sem vínculo a programa específico
+            </option>
 
-                            <option>
-                                Industrialização
-                            </option>
+        </select>
 
-                            <option>
-                                Comercialização
-                            </option>
+    </div>
 
-                        </select>
+    <div>
 
-                    </div>
+        <label>
+            Finalidade
+        </label>
 
-                    <div>
+        <select id="finalidade">
 
-                        <label>
-                            Valor Financiado (R$)
-                        </label>
+            <option>
+                Custeio
+            </option>
 
-                        <input
-                            type="number"
-                            id="valorFinanciado"
-                            placeholder="300000"
-                        >
+            <option>
+                Investimento
+            </option>
 
-                    </div>
+            <option>
+                Comercialização
+            </option>
 
-                    <div>
+            <option>
+                Industrialização
+            </option>
+			
+			<option>
+				CPR
+			</option>
 
-                        <label>
-                            Taxa de Juros (% a.a.)
-                        </label>
+        </select>
 
-                        <input
-                            type="number"
-                            id="taxaJuros"
-                            step="0.01"
-                            placeholder="8"
-                        >
+    </div>
 
-                    </div>
+    <div>
 
-                    <div>
+        <label>
+            Valor Financiado
+        </label>
 
-                        <label>
-                            Prazo (anos)
-                        </label>
+        <input
+            type="text"
+            id="valorFinanciado"
+            class="moeda"
+            placeholder="R$ 0,00"
+        >
 
-                        <input
-                            type="number"
-                            id="prazo"
-                            placeholder="10"
-                        >
+    </div>
 
-                    </div>
+    <div>
 
-                    <div>
+        <label>
+            Taxa de Juros (% a.a.)
+        </label>
 
-                        <label>
-                            Carência (anos)
-                        </label>
+        <input
+            type="text"
+            id="taxaJuros"
+            class="percentual"
+            placeholder="0,00%"
+        >
 
-                        <input
-                            type="number"
-                            id="carencia"
-                            placeholder="3"
-                        >
+    </div>
 
-                    </div>
+    <div>
 
-                </div>
+        <label>
+            Prazo (anos)
+        </label>
+
+        <input
+            type="number"
+            id="prazo"
+            placeholder="10"
+        >
+
+    </div>
+
+    <div>
+
+        <label>
+            Carência (anos)
+        </label>
+
+        <input
+            type="number"
+            id="carencia"
+            placeholder="3"
+        >
+
+    </div>
+
+    <div>
+
+        <label>
+            Sistema de Amortização
+        </label>
+
+        <select id="sistema">
+
+            <option>
+                Price
+            </option>
+
+            <option>
+                Sac
+            </option>
+
+        </select>
+
+    </div>
+
+    <div>
+
+        <label>
+            Periodicidade
+        </label>
+
+        <select id="periodicidade">
+
+            <option>
+                Anual
+            </option>
+
+            <option>
+                Semestral
+            </option>
+			
+			<option>
+				Quadrimestral
+			</option>
+			
+			<option>
+				Trimestral
+			</option>
+			
+			<option>
+				Bimestral
+			</option>
+
+            <option>
+                Mensal
+            </option>
+
+        </select>
+
+    </div>
+
+</div>
 
                 <button
                     class="btn"
@@ -292,21 +373,94 @@
 
     <script>
 
-        function simularOperacao() {
+    function limparValor(valor) {
+
+        return parseFloat(
+
+            valor
+                .replace("R$", "")
+                .replace(/\./g, "")
+                .replace(",", ".")
+                .trim()
+
+        ) || 0;
+
+    }
+
+    function formatarMoeda(campo) {
+
+        let valor =
+            campo.value.replace(
+                /\D/g,
+                ''
+            );
+
+        if (!valor)
+            valor = '0';
+
+        campo.value =
+            (parseFloat(valor) / 100)
+            .toLocaleString(
+                'pt-BR',
+                {
+                    style: 'currency',
+                    currency: 'BRL'
+                }
+            );
+
+    }
+	
+function limparPercentual(valor) {
+
+    return parseFloat(
+
+        valor
+            .replace("%", "")
+            .replace(",", ".")
+            .trim()
+
+    ) || 0;
+
+}
+
+function formatarPercentual(campo) {
+
+    let valor =
+        campo.value.replace(
+            /\D/g,
+            ''
+        );
+
+    if (!valor)
+        valor = '0';
+
+    campo.value =
+        (parseFloat(valor) / 100)
+        .toLocaleString(
+            'pt-BR',
+            {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }
+        ) + "%";
+
+}
+	
+		function simularOperacao() {
 
             const valor =
-                parseFloat(
-                    document.getElementById(
-                        "valorFinanciado"
-                    ).value
-                ) || 0;
+    limparValor(
+        document.getElementById(
+            "valorFinanciado"
+        ).value
+    );
 
             const taxa =
-                parseFloat(
-                    document.getElementById(
-                        "taxaJuros"
-                    ).value
-                ) || 0;
+    limparPercentual(
+        document.getElementById(
+            "taxaJuros"
+        ).value
+    );
 
             const prazo =
                 parseInt(
@@ -407,6 +561,38 @@
                 `<div>${cronograma}</div>`;
 
         }
+
+document
+    .querySelectorAll('.moeda')
+    .forEach(input => {
+
+        input.addEventListener(
+            'input',
+            () => formatarMoeda(input)
+        );
+
+        input.addEventListener(
+            'blur',
+            () => formatarMoeda(input)
+        );
+
+    });
+
+document
+    .querySelectorAll('.percentual')
+    .forEach(input => {
+
+        input.addEventListener(
+            'input',
+            () => formatarPercentual(input)
+        );
+
+        input.addEventListener(
+            'blur',
+            () => formatarPercentual(input)
+        );
+
+    });
 
     </script>
 
