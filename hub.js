@@ -48,41 +48,77 @@ window.addEventListener(
 
     () => {
 
-        document.getElementById("link-car").href =
-            URL_CAR;
+        document.getElementById("link-car")
+    ?.setAttribute(
+        "href",
+        URL_CAR
+    );
 
-        document.getElementById("link-itr").href =
-            URL_ITR;
+document.getElementById("link-itr")
+    ?.setAttribute(
+        "href",
+        URL_ITR
+    );
 
-        document.getElementById("link-ccir").href =
-            URL_CCIR;
+document.getElementById("link-ccir")
+    ?.setAttribute(
+        "href",
+        URL_CCIR
+    );
 
-        document.getElementById("link-mf").href =
-            URL_MODULO_FISCAL;
+document.getElementById("link-mf")
+    ?.setAttribute(
+        "href",
+        URL_MODULO_FISCAL
+    );
 
-        document.getElementById("link-cartorio").href =
-            URL_CARTORIO;
+document.getElementById("link-cartorio")
+    ?.setAttribute(
+        "href",
+        URL_CARTORIO
+    );
 
-        document.getElementById("link-mapbiomas").href =
-            URL_MAPBIOMAS;
+document.getElementById("link-mapbiomas")
+    ?.setAttribute(
+        "href",
+        URL_MAPBIOMAS
+    );
 
-        document.getElementById("link-prodes").href =
-            URL_PRODES;
+document.getElementById("link-prodes")
+    ?.setAttribute(
+        "href",
+        URL_PRODES
+    );
 
-        document.getElementById("link-rgp").href =
-            URL_RGP;
+document.getElementById("link-rgp")
+    ?.setAttribute(
+        "href",
+        URL_RGP
+    );
 
-        document.getElementById("link-receita").href =
-            URL_RECEITA;
+document.getElementById("link-receita")
+    ?.setAttribute(
+        "href",
+        URL_RECEITA
+    );
 
-        document.getElementById("link-ibama").href =
-            URL_IBAMA;
+document.getElementById("link-ibama")
+    ?.setAttribute(
+        "href",
+        URL_IBAMA
+    );
 
-        document.getElementById("link-sintegra").href =
-            URL_SINTEGRA;
-			
-		document.getElementById("link-caf").href =
-			URL_CAF;
+document.getElementById("link-sintegra")
+    ?.setAttribute(
+        "href",
+        URL_SINTEGRA
+    );
+
+document.getElementById("link-caf")
+    ?.setAttribute(
+        "href",
+        URL_CAF
+    );
 
     }
 
@@ -97,38 +133,42 @@ const search =
         "search"
     );
 
-search.addEventListener(
+if (search) {
 
-    "keyup",
+    search.addEventListener(
 
-    function () {
+        "keyup",
 
-        const termo =
-            this.value.toLowerCase();
+        function () {
 
-        document
-            .querySelectorAll(
-                ".card"
-            )
-            .forEach(
+            const termo =
+                this.value.toLowerCase();
 
-                card => {
+            document
+                .querySelectorAll(
+                    ".card"
+                )
+                .forEach(
 
-                    const texto =
-                        card.textContent
-                            .toLowerCase();
+                    card => {
 
-                    card.style.display =
-                        texto.includes(
-                            termo
-                        )
-                        ? "flex"
-                        : "none";
+                        const texto =
+                            card.textContent
+                                .toLowerCase();
 
-                }
+                        card.style.display =
+                            texto.includes(
+                                termo
+                            )
+                            ? "flex"
+                            : "none";
 
-            );
+                    }
 
-    }
+                );
 
-);
+        }
+
+    );
+
+}

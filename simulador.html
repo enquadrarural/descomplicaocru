@@ -235,6 +235,22 @@
 		>
 
 	</div>
+	
+	<div>
+
+		<label>
+			Data da Operação
+		</label>
+
+		<input
+			type="text"
+			id="dataOperacao"
+			class="data"
+			placeholder="dd/mm/aaaa"
+			maxlength="10"
+		>
+
+	</div>
 
 	<div>
 
@@ -375,6 +391,17 @@
     <script src="menu.js"></script>
 
 <script>
+function formatarDinheiro(valor) {
+
+    return valor.toLocaleString(
+        'pt-BR',
+        {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        }
+    );
+
+}
 
 function limparValor(valor) {
 
@@ -491,10 +518,15 @@ function simularOperacao() {
             ).value
         );
 
-    const primeiroVencimento =
-        document.getElementById(
-            "primeiroVencimento"
-        ).value;
+	const dataOperacao =
+		document.getElementById(
+			"dataOperacao"
+		).value;
+
+	const primeiroVencimento =
+		document.getElementById(
+			"primeiroVencimento"
+		).value;
 
     const quantidadeParcelas =
         parseInt(
@@ -513,17 +545,19 @@ function simularOperacao() {
             "sistema"
         ).value;
 
-    if (
+	if (
 
-        valor <= 0 ||
+		valor <= 0 ||
 
-        taxa <= 0 ||
+		taxa <= 0 ||
 
-        !primeiroVencimento ||
+		!dataOperacao ||
 
-        quantidadeParcelas <= 0
+		!primeiroVencimento ||
 
-    ) {
+		quantidadeParcelas <= 0
+
+	) {
 
         alert(
             "Preencha todos os campos."
@@ -563,45 +597,95 @@ function simularOperacao() {
 
     }
 
-    const taxaPeriodo =
-        (taxa / 100) /
-        periodosPorAno;
+const taxaPeriodo =
+    (taxa / 100) /
+    periodosPorAno;
 
-    let jurosTotais = 0;
-    let montante = 0;
-    let valorParcela = 0;
+const partesOperacao =
+    dataOperacao.split("/");
+
+const dataBaseOperacao =
+    new Date(
+        parseInt(partesOperacao[2]),
+        parseInt(partesOperacao[1]) - 1,
+        parseInt(partesOperacao[0])
+    );
+
+const partesPrimeiro =
+    primeiroVencimento.split("/");
+
+const dataPrimeiroVencimento =
+    new Date(
+        parseInt(partesPrimeiro[2]),
+        parseInt(partesPrimeiro[1]) - 1,
+        parseInt(partesPrimeiro[0])
+    );
+
+const diferencaDias =
+    Math.ceil(
+        (
+            dataPrimeiroVencimento -
+            dataBaseOperacao
+        ) /
+        (
+            1000 *
+            60 *
+            60 *
+            24
+        )
+    );
+
+const anosPrimeiroVencimento =
+    diferencaDias / 365;
+
+let jurosTotais = 0;
+let montante = 0;
+let valorParcela = 0;
 
     if (sistema === "Price") {
 
-        valorParcela =
+const saldoAtualizado =
 
-            valor *
+    valor *
 
-            (
+    Math.pow(
 
-                taxaPeriodo *
+        1 +
+        (taxa / 100),
 
-                Math.pow(
-                    1 +
-                    taxaPeriodo,
-                    quantidadeParcelas
-                )
+        anosPrimeiroVencimento
 
-            )
+    );
 
-            /
+valorParcela =
 
-            (
+    saldoAtualizado *
 
-                Math.pow(
-                    1 +
-                    taxaPeriodo,
-                    quantidadeParcelas
-                )
+    (
 
-                - 1
+        taxaPeriodo *
 
-            );
+        Math.pow(
+            1 +
+            taxaPeriodo,
+            quantidadeParcelas
+        )
+
+    )
+
+    /
+
+    (
+
+        Math.pow(
+            1 +
+            taxaPeriodo,
+            quantidadeParcelas
+        )
+
+        - 1
+
+    );
 
         montante =
             valorParcela *
@@ -660,7 +744,7 @@ function simularOperacao() {
         <div>
 
             <strong>Valor Financiado:</strong>
-            R$ ${valor.toLocaleString('pt-BR',{minimumFractionDigits:2})}
+            R$ ${formatarDinheiro(valor)}
             <br><br>
 
             <strong>Taxa de Juros:</strong>
@@ -670,6 +754,10 @@ function simularOperacao() {
             <strong>Sistema:</strong>
             ${sistema}
             <br><br>
+			
+			<strong>Data da Operação:</strong>
+			${dataOperacao}
+			<br><br>
 
             <strong>Primeiro Vencimento:</strong>
             ${primeiroVencimento}
@@ -684,15 +772,15 @@ function simularOperacao() {
             <br><br>
 
             <strong>Juros Totais:</strong>
-            R$ ${jurosTotais.toLocaleString('pt-BR',{minimumFractionDigits:2})}
+            R$ ${formatarDinheiro(jurosTotais)}
             <br><br>
 
             <strong>Montante Final:</strong>
-            R$ ${montante.toLocaleString('pt-BR',{minimumFractionDigits:2})}
+            R$ ${formatarDinheiro(montante)}
             <br><br>
 
             <strong>Valor da Parcela:</strong>
-            R$ ${valorParcela.toLocaleString('pt-BR',{minimumFractionDigits:2})}
+            R$ ${formatarDinheiro(valorParcela)}
 
         </div>
     `;
@@ -704,13 +792,9 @@ function simularOperacao() {
 
     const dataBase =
         new Date(
-
             parseInt(partesData[2]),
-
             parseInt(partesData[1]) - 1,
-
             parseInt(partesData[0])
-
         );
 
     let mesesPeriodicidade = 12;
@@ -768,9 +852,8 @@ function simularOperacao() {
             dataParcela.getMonth() +
 
             (
-                (
-                    parcela - 1
-                ) * mesesPeriodicidade
+                (parcela - 1) *
+                mesesPeriodicidade
             )
 
         );
@@ -812,12 +895,7 @@ function simularOperacao() {
 
                 -
 
-                R$ ${parcelaCalculada.toLocaleString(
-                    'pt-BR',
-                    {
-                        minimumFractionDigits: 2
-                    }
-                )}
+                R$ ${formatarDinheiro(parcelaCalculada)}
 
             </p>
         `;
@@ -878,7 +956,6 @@ document
         );
 
     });
-
 </script>
 
     <script type="module"
