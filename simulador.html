@@ -222,31 +222,34 @@
 
     <div>
 
-        <label>
-            Prazo (anos)
-        </label>
+		<label>
+			Primeiro Vencimento (data)
+		</label>
 
-        <input
-            type="number"
-            id="prazo"
-            placeholder="10"
-        >
+		<input
+			type="text"
+			id="primeiroVencimento"
+			class="data"
+			placeholder="dd/mm/aaaa"
+			maxlength="10"
+		>
 
-    </div>
+	</div>
 
-    <div>
+	<div>
 
-        <label>
-            Carência (anos)
-        </label>
+		<label>
+			Quantidade de Parcelas
+		</label>
 
-        <input
-            type="number"
-            id="carencia"
-            placeholder="3"
-        >
+		<input
+			type="number"
+			id="quantidadeParcelas"
+			placeholder="120"
+		>
 
-    </div>
+	</div>
+
 
     <div>
 
@@ -371,54 +374,47 @@
 
     <script src="menu.js"></script>
 
-    <script>
+<script>
 
-    function limparValor(valor) {
+function limparValor(valor) {
 
-        return parseFloat(
+    return parseFloat(
+        valor
+            .replace("R$", "")
+            .replace(/\./g, "")
+            .replace(",", ".")
+            .trim()
+    ) || 0;
 
-            valor
-                .replace("R$", "")
-                .replace(/\./g, "")
-                .replace(",", ".")
-                .trim()
+}
 
-        ) || 0;
+function formatarMoeda(campo) {
 
-    }
+    let valor =
+        campo.value.replace(/\D/g, '');
 
-    function formatarMoeda(campo) {
+    if (!valor)
+        valor = '0';
 
-        let valor =
-            campo.value.replace(
-                /\D/g,
-                ''
-            );
+    campo.value =
+        (parseFloat(valor) / 100)
+        .toLocaleString(
+            'pt-BR',
+            {
+                style: 'currency',
+                currency: 'BRL'
+            }
+        );
 
-        if (!valor)
-            valor = '0';
+}
 
-        campo.value =
-            (parseFloat(valor) / 100)
-            .toLocaleString(
-                'pt-BR',
-                {
-                    style: 'currency',
-                    currency: 'BRL'
-                }
-            );
-
-    }
-	
 function limparPercentual(valor) {
 
     return parseFloat(
-
         valor
             .replace("%", "")
             .replace(",", ".")
             .trim()
-
     ) || 0;
 
 }
@@ -426,10 +422,7 @@ function limparPercentual(valor) {
 function formatarPercentual(campo) {
 
     let valor =
-        campo.value.replace(
-            /\D/g,
-            ''
-        );
+        campo.value.replace(/\D/g, '');
 
     if (!valor)
         valor = '0';
@@ -445,122 +438,398 @@ function formatarPercentual(campo) {
         ) + "%";
 
 }
-	
-		function simularOperacao() {
 
-            const valor =
-    limparValor(
-        document.getElementById(
-            "valorFinanciado"
-        ).value
-    );
+function formatarData(campo) {
 
-            const taxa =
-    limparPercentual(
-        document.getElementById(
-            "taxaJuros"
-        ).value
-    );
+    let valor =
+        campo.value.replace(/\D/g, "");
 
-            const prazo =
-                parseInt(
-                    document.getElementById(
-                        "prazo"
-                    ).value
-                ) || 0;
+    if (valor.length > 8) {
 
-            const carencia =
-                parseInt(
-                    document.getElementById(
-                        "carencia"
-                    ).value
-                ) || 0;
+        valor =
+            valor.substring(0, 8);
 
-            if (
-                valor <= 0 ||
-                taxa <= 0 ||
-                prazo <= 0
-            ) {
+    }
 
-                alert(
-                    "Preencha todos os campos."
-                );
+    if (valor.length >= 5) {
 
-                return;
+        valor =
+            valor.replace(
+                /^(\d{2})(\d{2})(\d{0,4})$/,
+                "$1/$2/$3"
+            );
 
-            }
+    }
 
-            const jurosTotais =
-                valor *
-                (
-                    taxa / 100
-                ) *
-                prazo;
+    else if (valor.length >= 3) {
 
-            const montante =
-                valor +
-                jurosTotais;
+        valor =
+            valor.replace(
+                /^(\d{2})(\d{0,2})$/,
+                "$1/$2"
+            );
 
-            const anosPagamento =
-                prazo - carencia;
+    }
 
-            const parcelaAnual =
-                montante /
-                anosPagamento;
+    campo.value = valor;
 
+}
+
+function simularOperacao() {
+
+    const valor =
+        limparValor(
             document.getElementById(
-                "resultadoSimulador"
-            ).innerHTML = `
-                <div>
+                "valorFinanciado"
+            ).value
+        );
 
-                    <strong>Valor Financiado:</strong>
-                    R$ ${valor.toLocaleString('pt-BR',{minimumFractionDigits:2})}
-                    <br><br>
-
-                    <strong>Juros Totais Estimados:</strong>
-                    R$ ${jurosTotais.toLocaleString('pt-BR',{minimumFractionDigits:2})}
-                    <br><br>
-
-                    <strong>Montante Final:</strong>
-                    R$ ${montante.toLocaleString('pt-BR',{minimumFractionDigits:2})}
-                    <br><br>
-
-                    <strong>Parcela Anual Estimada:</strong>
-                    R$ ${parcelaAnual.toLocaleString('pt-BR',{minimumFractionDigits:2})}
-
-                </div>
-            `;
-
-            let cronograma = "";
-
-            for (
-                let ano = 1;
-                ano <= prazo;
-                ano++
-            ) {
-
-                if (
-                    ano <= carencia
-                ) {
-
-                    cronograma +=
-                        `<p><strong>Ano ${ano}:</strong> Carência</p>`;
-
-                } else {
-
-                    cronograma +=
-                        `<p><strong>Ano ${ano}:</strong> R$ ${parcelaAnual.toLocaleString('pt-BR',{minimumFractionDigits:2})}</p>`;
-
-                }
-
-            }
-
+    const taxa =
+        limparPercentual(
             document.getElementById(
-                "cronogramaSimulador"
-            ).innerHTML =
-                `<div>${cronograma}</div>`;
+                "taxaJuros"
+            ).value
+        );
+
+    const primeiroVencimento =
+        document.getElementById(
+            "primeiroVencimento"
+        ).value;
+
+    const quantidadeParcelas =
+        parseInt(
+            document.getElementById(
+                "quantidadeParcelas"
+            ).value
+        ) || 0;
+
+    const periodicidade =
+        document.getElementById(
+            "periodicidade"
+        ).value;
+
+    const sistema =
+        document.getElementById(
+            "sistema"
+        ).value;
+
+    if (
+
+        valor <= 0 ||
+
+        taxa <= 0 ||
+
+        !primeiroVencimento ||
+
+        quantidadeParcelas <= 0
+
+    ) {
+
+        alert(
+            "Preencha todos os campos."
+        );
+
+        return;
+
+    }
+
+    let periodosPorAno = 1;
+
+    switch (periodicidade) {
+
+        case "Mensal":
+            periodosPorAno = 12;
+            break;
+
+        case "Bimestral":
+            periodosPorAno = 6;
+            break;
+
+        case "Trimestral":
+            periodosPorAno = 4;
+            break;
+
+        case "Quadrimestral":
+            periodosPorAno = 3;
+            break;
+
+        case "Semestral":
+            periodosPorAno = 2;
+            break;
+
+        case "Anual":
+            periodosPorAno = 1;
+            break;
+
+    }
+
+    const taxaPeriodo =
+        (taxa / 100) /
+        periodosPorAno;
+
+    let jurosTotais = 0;
+    let montante = 0;
+    let valorParcela = 0;
+
+    if (sistema === "Price") {
+
+        valorParcela =
+
+            valor *
+
+            (
+
+                taxaPeriodo *
+
+                Math.pow(
+                    1 +
+                    taxaPeriodo,
+                    quantidadeParcelas
+                )
+
+            )
+
+            /
+
+            (
+
+                Math.pow(
+                    1 +
+                    taxaPeriodo,
+                    quantidadeParcelas
+                )
+
+                - 1
+
+            );
+
+        montante =
+            valorParcela *
+            quantidadeParcelas;
+
+        jurosTotais =
+            montante -
+            valor;
+
+    }
+
+    else {
+
+        const amortizacao =
+            valor /
+            quantidadeParcelas;
+
+        let saldo =
+            valor;
+
+        for (
+
+            let i = 1;
+
+            i <= quantidadeParcelas;
+
+            i++
+
+        ) {
+
+            const jurosPeriodo =
+                saldo *
+                taxaPeriodo;
+
+            jurosTotais +=
+                jurosPeriodo;
+
+            saldo -=
+                amortizacao;
 
         }
+
+        montante =
+            valor +
+            jurosTotais;
+
+        valorParcela =
+            montante /
+            quantidadeParcelas;
+
+    }
+
+    document.getElementById(
+        "resultadoSimulador"
+    ).innerHTML = `
+        <div>
+
+            <strong>Valor Financiado:</strong>
+            R$ ${valor.toLocaleString('pt-BR',{minimumFractionDigits:2})}
+            <br><br>
+
+            <strong>Taxa de Juros:</strong>
+            ${taxa.toFixed(2)}%
+            <br><br>
+
+            <strong>Sistema:</strong>
+            ${sistema}
+            <br><br>
+
+            <strong>Primeiro Vencimento:</strong>
+            ${primeiroVencimento}
+            <br><br>
+
+            <strong>Quantidade de Parcelas:</strong>
+            ${quantidadeParcelas}
+            <br><br>
+
+            <strong>Periodicidade:</strong>
+            ${periodicidade}
+            <br><br>
+
+            <strong>Juros Totais:</strong>
+            R$ ${jurosTotais.toLocaleString('pt-BR',{minimumFractionDigits:2})}
+            <br><br>
+
+            <strong>Montante Final:</strong>
+            R$ ${montante.toLocaleString('pt-BR',{minimumFractionDigits:2})}
+            <br><br>
+
+            <strong>Valor da Parcela:</strong>
+            R$ ${valorParcela.toLocaleString('pt-BR',{minimumFractionDigits:2})}
+
+        </div>
+    `;
+
+    let cronograma = "";
+
+    const partesData =
+        primeiroVencimento.split("/");
+
+    const dataBase =
+        new Date(
+
+            parseInt(partesData[2]),
+
+            parseInt(partesData[1]) - 1,
+
+            parseInt(partesData[0])
+
+        );
+
+    let mesesPeriodicidade = 12;
+
+    switch (periodicidade) {
+
+        case "Mensal":
+            mesesPeriodicidade = 1;
+            break;
+
+        case "Bimestral":
+            mesesPeriodicidade = 2;
+            break;
+
+        case "Trimestral":
+            mesesPeriodicidade = 3;
+            break;
+
+        case "Quadrimestral":
+            mesesPeriodicidade = 4;
+            break;
+
+        case "Semestral":
+            mesesPeriodicidade = 6;
+            break;
+
+        case "Anual":
+            mesesPeriodicidade = 12;
+            break;
+
+    }
+
+    let saldoDevedor =
+        valor;
+
+    const amortizacaoSac =
+        valor /
+        quantidadeParcelas;
+
+    for (
+
+        let parcela = 1;
+
+        parcela <= quantidadeParcelas;
+
+        parcela++
+
+    ) {
+
+        const dataParcela =
+            new Date(dataBase);
+
+        dataParcela.setMonth(
+
+            dataParcela.getMonth() +
+
+            (
+                (
+                    parcela - 1
+                ) * mesesPeriodicidade
+            )
+
+        );
+
+        const dataFormatada =
+            dataParcela.toLocaleDateString(
+                "pt-BR"
+            );
+
+        let parcelaCalculada =
+            valorParcela;
+
+        if (sistema === "Sac") {
+
+            const jurosParcela =
+                saldoDevedor *
+                taxaPeriodo;
+
+            parcelaCalculada =
+                amortizacaoSac +
+                jurosParcela;
+
+            saldoDevedor -=
+                amortizacaoSac;
+
+        }
+
+        cronograma += `
+            <p>
+
+                <strong>
+                    Parcela ${parcela}
+                </strong>
+
+                -
+
+                Vencimento:
+                ${dataFormatada}
+
+                -
+
+                R$ ${parcelaCalculada.toLocaleString(
+                    'pt-BR',
+                    {
+                        minimumFractionDigits: 2
+                    }
+                )}
+
+            </p>
+        `;
+
+    }
+
+    document.getElementById(
+        "cronogramaSimulador"
+    ).innerHTML =
+        `<div>${cronograma}</div>`;
+
+}
 
 document
     .querySelectorAll('.moeda')
@@ -594,7 +863,23 @@ document
 
     });
 
-    </script>
+document
+    .querySelectorAll('.data')
+    .forEach(input => {
+
+        input.addEventListener(
+            'input',
+            () => formatarData(input)
+        );
+
+        input.addEventListener(
+            'blur',
+            () => formatarData(input)
+        );
+
+    });
+
+</script>
 
     <script type="module"
             src="firebase-config.js">
