@@ -244,7 +244,7 @@ console.log(
             if (menuAdmin) {
 
                 menuAdmin.style.display =
-                    "block";
+                    "none";
 
             }
 
@@ -397,6 +397,22 @@ console.log(
 
     const moduloAtual =
         document.body.dataset.modulo;
+
+if (
+
+    moduloAtual === "admin" &&
+
+    perfil !== "master"
+
+) {
+
+    window.location.replace(
+        "index.html"
+    );
+
+    return;
+
+}
 
     const bloquearModulo =
         perfil !== "master" &&
