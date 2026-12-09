@@ -306,61 +306,93 @@ console.log(
                TRIAL
             ========================== */
 
-            else if (
-                dados.trialFim
-            ) {
+/* ==========================
+   MENSAL
+========================== */
 
-                const hoje =
-                    new Date();
+else if (
+    dados.plano === "mensal"
+) {
 
-                const dataFim =
-                    dados.trialFim.toDate();
+    informacaoPlano =
+        "📆 Plano Mensal";
 
-                const diasRestantes =
-                    Math.max(
-                        0,
-                        Math.ceil(
-                            (
-                                dataFim -
-                                hoje
-                            )
-                            /
-                            (
-                                1000 *
-                                60 *
-                                60 *
-                                24
-                            )
-                        )
-                    );
+}
 
-                if (
-                    diasRestantes <= 0
-                ) {
+/* ==========================
+   ANUAL
+========================== */
 
-                    trialExpirado =
-                        true;
+else if (
+    dados.plano === "anual"
+) {
 
-                    informacaoPlano =
-                        "⚠ Trial Expirado";
+    informacaoPlano =
+        "📅 Plano Anual";
 
-                }
+}
 
-                else {
+/* ==========================
+   TRIAL
+========================== */
 
-                    informacaoPlano =
-                        `🕒 Trial: ${diasRestantes} dias restantes`;
+else if (
+    dados.plano === "trial"
+) {
 
-                }
+    const hoje =
+        new Date();
 
-            }
+    const dataFim =
+        dados.trialFim
+            ? dados.trialFim.toDate()
+            : hoje;
 
-            else {
+    const diasRestantes =
+        Math.max(
+            0,
+            Math.ceil(
+                (
+                    dataFim -
+                    hoje
+                )
+                /
+                (
+                    1000 *
+                    60 *
+                    60 *
+                    24
+                )
+            )
+        );
 
-                informacaoPlano =
-                    "✅ Usuário Ativo";
+    if (
+        diasRestantes <= 0
+    ) {
 
-            }
+        trialExpirado =
+            true;
+
+        informacaoPlano =
+            "⚠ Trial Expirado";
+
+    }
+
+    else {
+
+        informacaoPlano =
+            `🕒 Trial: ${diasRestantes} dias restantes`;
+
+    }
+
+}
+
+else {
+
+    informacaoPlano =
+        "✅ Usuário Ativo";
+
+}
 
         }
 
@@ -438,13 +470,13 @@ if (
 
 }
 
-    const bloquearModulo =
-        perfil !== "master" &&
-        moduloAtual &&
-        (
-            trialExpirado ||
-            status !== "ativo"
-        );
+const bloquearModulo =
+
+    perfil !== "master" &&
+
+    moduloAtual &&
+
+    status !== "ativo";
 
     if (
         bloquearModulo
