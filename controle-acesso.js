@@ -55,6 +55,27 @@ const conteudoProtegido =
         "conteudoProtegido"
     );
 
+const menuEmpreendimento =
+    document.getElementById(
+        "menuEmpreendimento"
+    );
+
+const menuSimulador =
+    document.getElementById(
+        "menuSimulador"
+    );
+
+const menuAmbiental =
+    document.getElementById(
+        "menuAmbiental"
+    );
+
+const menuDownloads =
+    document.getElementById(
+        "menuDownloads"
+    );
+	
+
 /* ==========================================
    LOGOUT
 ========================================== */
@@ -110,41 +131,31 @@ function configurarVisitante() {
 
     }
 
-    if (menuEnquadramento) {
+    [
+        menuEnquadramento,
+        menuCredIA,
+        menuEmpreendimento,
+        menuSimulador,
+        menuAmbiental,
+        menuDownloads
+    ].forEach(menu => {
 
-        menuEnquadramento.classList.add(
+        if (!menu) return;
+
+        menu.classList.add(
             "menu-bloqueado"
         );
 
-        menuEnquadramento.onclick =
-            (e) => {
+        menu.onclick = (e) => {
 
-                e.preventDefault();
+            e.preventDefault();
 
-                window.location.href =
-                    "login.html";
+            window.location.href =
+                "login.html";
 
-            };
+        };
 
-    }
-
-    if (menuCredIA) {
-
-        menuCredIA.classList.add(
-            "menu-bloqueado"
-        );
-
-        menuCredIA.onclick =
-            (e) => {
-
-                e.preventDefault();
-
-                window.location.href =
-                    "login.html";
-
-            };
-
-    }
+    });
 
     if (btnHeroEnquadramento) {
 
@@ -171,6 +182,19 @@ function configurarVisitante() {
 
         conteudoProtegido.style.display =
             "none";
+
+    }
+
+    const moduloAtual =
+        document.body.dataset.modulo;
+
+    if (
+        moduloAtual === "admin"
+    ) {
+
+        window.location.replace(
+            "index.html"
+        );
 
     }
 
@@ -493,6 +517,50 @@ if (
             "credia.html";
 
     }
+	
+	if (menuEmpreendimento) {
+
+    menuEmpreendimento.classList.remove(
+        "menu-bloqueado"
+    );
+
+    menuEmpreendimento.href =
+        "empreendimento.html";
+
+}
+
+if (menuSimulador) {
+
+    menuSimulador.classList.remove(
+        "menu-bloqueado"
+    );
+
+    menuSimulador.href =
+        "simulador.html";
+
+}
+
+if (menuAmbiental) {
+
+    menuAmbiental.classList.remove(
+        "menu-bloqueado"
+    );
+
+    menuAmbiental.href =
+        "ambiental.html";
+
+}
+
+if (menuDownloads) {
+
+    menuDownloads.classList.remove(
+        "menu-bloqueado"
+    );
+
+    menuDownloads.href =
+        "downloads.html";
+
+}
 
     if (btnHeroEnquadramento) {
 
