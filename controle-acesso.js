@@ -201,6 +201,81 @@ function configurarVisitante() {
 }
 
 /* ==========================================
+   MENU SUSPENSO DO USUÁRIO
+========================================== */
+
+function configurarMenuUsuario() {
+
+    const botao =
+        document.getElementById(
+            "btnMenuUsuario"
+        );
+
+    const dropdown =
+        document.getElementById(
+            "menuUsuarioDropdown"
+        );
+
+    if (!botao || !dropdown) {
+        return;
+    }
+
+    botao.addEventListener("click", (evento) => {
+
+        evento.stopPropagation();
+
+        const abrir = dropdown.hidden;
+
+        dropdown.hidden = !abrir;
+
+        botao.setAttribute(
+            "aria-expanded",
+            String(abrir)
+        );
+
+    });
+
+    document.addEventListener("click", (evento) => {
+
+        if (
+            !botao.contains(evento.target) &&
+            !dropdown.contains(evento.target)
+        ) {
+
+            dropdown.hidden = true;
+
+            botao.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+        }
+
+    });
+
+    document.addEventListener("keydown", (evento) => {
+
+        if (
+            evento.key === "Escape" &&
+            !dropdown.hidden
+        ) {
+
+            dropdown.hidden = true;
+
+            botao.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+            botao.focus();
+
+        }
+
+    });
+
+}
+
+/* ==========================================
    USUÁRIO LOGADO
 ========================================== */
 
@@ -411,31 +486,58 @@ else {
        TOPO
     ========================== */
 
-    if (areaUsuario) {
+/* ==========================================
+   TOPO - MENU DO USUÁRIO
+========================================== */
 
-        areaUsuario.innerHTML = `
+if (areaUsuario) {
 
-            <div class="usuario-logado">
+    areaUsuario.innerHTML = `
 
-                <div>
+        <div class="menu-usuario-container">
 
-                    <div>
-                        👤 ${nomeUsuario}
-                    </div>
+            <button
+                type="button"
+                id="btnMenuUsuario"
+                class="btn-usuario"
+                aria-expanded="false"
+                aria-controls="menuUsuarioDropdown"
+            >
+                <span class="icone-usuario">👤</span>
+                <span>Minha Conta</span>
+                <span class="seta-usuario">▼</span>
+            </button>
+
+            <div
+                id="menuUsuarioDropdown"
+                class="menu-usuario-dropdown"
+                hidden
+            >
+
+                <div class="menu-usuario-info">
 
                     <div
-                        style="
-                            font-size:12px;
-                            opacity:.85;
-                        "
-                    >
-                        ${informacaoPlano}
-                    </div>
+                        id="nomeUsuarioMenu"
+                        class="menu-usuario-nome"
+                    ></div>
+
+                    <div
+                        id="planoUsuarioMenu"
+                        class="menu-usuario-plano"
+                    ></div>
 
                 </div>
 
+                <a
+                    href="perfil.html"
+                    class="menu-usuario-opcao"
+                >
+                    👤 Meu Perfil
+                </a>
+
                 <button
-                    class="btn-sair"
+                    type="button"
+                    class="menu-usuario-opcao menu-usuario-sair"
                     onclick="logout()"
                 >
                     🚪 Sair
@@ -443,9 +545,21 @@ else {
 
             </div>
 
-        `;
+        </div>
 
-    }
+    `;
+
+    document.getElementById(
+        "nomeUsuarioMenu"
+    ).textContent = nomeUsuario || "Usuário";
+
+    document.getElementById(
+        "planoUsuarioMenu"
+    ).textContent = informacaoPlano || "";
+
+    configurarMenuUsuario();
+
+}
 
     /* ==========================
        VERIFICAR MÓDULO PROTEGIDO

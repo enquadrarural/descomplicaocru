@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Meu Perfil - Descomplica o CRU</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="style.css">
+
+    <link
+        rel="icon"
+        type="image/png"
+        href="favicon.png"
+    >
+
+    <style>
+
+        /* ==========================================
+           PERFIL DO USUÁRIO
+        ========================================== */
+
+        .perfil-container {
+            background: #edf8f6;
+            border: 2px solid #74d4bf;
+            border-radius: 18px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .perfil-cabecalho {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .perfil-avatar {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            background: #0f766e;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            flex-shrink: 0;
+        }
+
+        .perfil-cabecalho h2 {
+            color: #0f766e;
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+
+        .perfil-cabecalho p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .perfil-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+        }
+
+        .perfil-campo {
+            background: #ffffff;
+            border: 1px solid #dce5dc;
+            border-radius: 12px;
+            padding: 18px;
+            min-width: 0;
+        }
+
+        .perfil-campo span {
+            display: block;
+            color: #64748b;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .perfil-campo strong {
+            display: block;
+            color: #2e5e2e;
+            font-size: 15px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .perfil-acoes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .perfil-acoes .btn {
+            width: auto;
+            margin: 0;
+            text-decoration: none;
+        }
+
+        .btn-voltar {
+            display: inline-block;
+            background: #3a7a3a;
+        }
+
+        .btn-sair-perfil {
+            background: #c0392b;
+        }
+
+        .btn-sair-perfil:hover {
+            background: #922b21;
+        }
+
+        .perfil-status {
+            margin-bottom: 20px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .perfil-grid[hidden] {
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+
+            .perfil-container {
+                padding: 15px;
+            }
+
+            .perfil-cabecalho {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .perfil-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body data-modulo="perfil">
+
+    <!-- ==========================================
+         MENU LATERAL
+    ========================================== -->
+
+    <aside class="sidebar">
+
+        <button
+            type="button"
+            class="toggle-menu"
+            onclick="toggleMenu()"
+        >
+            ☰
+        </button>
+
+        <nav>
+
+            <a href="index.html">
+
+                <span class="menu-icon">🏠</span>
+                <span class="menu-text">Início</span>
+
+            </a>
+
+            <a href="#" id="menuEnquadramento">
+
+                <span class="menu-icon">🌾</span>
+                <span class="menu-text">Enquadramento</span>
+
+            </a>
+
+            <a href="#" id="menuCredIA">
+
+                <span class="menu-icon">🤖</span>
+                <span class="menu-text">CredIA Rural</span>
+
+            </a>
+
+            <a href="#" id="menuEmpreendimento">
+
+                <span class="menu-icon">🚜</span>
+                <span class="menu-text">Empreendimento</span>
+
+            </a>
+
+            <a href="#" id="menuSimulador">
+
+                <span class="menu-icon">💰</span>
+                <span class="menu-text">Simulador</span>
+
+            </a>
+
+            <a href="#" id="menuAmbiental">
+
+                <span class="menu-icon">🌳</span>
+                <span class="menu-text">Ambiental</span>
+
+            </a>
+
+            <a href="#" id="menuDownloads">
+
+                <span class="menu-icon">📥</span>
+                <span class="menu-text">Downloads</span>
+
+            </a>
+
+            <a
+                id="menuAdmin"
+                href="admin.html"
+                style="display:none;"
+            >
+
+                <span class="menu-icon">⚙️</span>
+                <span class="menu-text">Administração</span>
+
+            </a>
+
+        </nav>
+
+    </aside>
+
+    <!-- ==========================================
+         CONTEÚDO PRINCIPAL
+    ========================================== -->
+
+    <div class="content">
+
+        <header>
+
+            <div class="topo-sistema">
+
+                <h1>
+                    👤 Meu Perfil
+                </h1>
+
+                <div
+                    id="areaUsuario"
+                    class="area-usuario"
+                ></div>
+
+            </div>
+
+        </header>
+
+        <main>
+
+            <!-- ÁREA RESTRITA -->
+
+            <section
+                id="areaRestrita"
+                class="card"
+                style="display:none;"
+            >
+
+                <h2>
+                    🔒 Área Restrita
+                </h2>
+
+                <p>
+                    Faça login para visualizar
+                    as informações da sua conta.
+                </p>
+
+                <button
+                    class="btn"
+                    onclick="window.location.href='login.html'"
+                >
+                    👤 Entrar
+                </button>
+
+            </section>
+
+            <!-- CONTEÚDO PROTEGIDO -->
+
+            <div
+                id="conteudoProtegido"
+                style="display:none;"
+            >
+
+                <section class="perfil-container">
+
+                    <div class="perfil-cabecalho">
+
+                        <div class="perfil-avatar">
+                            👤
+                        </div>
+
+                        <div>
+
+                            <h2>
+                                Minha Conta
+                            </h2>
+
+                            <p>
+                                Informações cadastrais
+                                e detalhes da assinatura.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <p
+                        id="estadoPerfil"
+                        class="perfil-status"
+                        role="status"
+                        aria-live="polite"
+                    >
+                        Carregando informações...
+                    </p>
+
+                    <!-- DADOS DO USUÁRIO -->
+
+                    <div
+                        id="dadosPerfil"
+                        class="perfil-grid"
+                        hidden
+                    >
+
+                        <div class="perfil-campo">
+
+                            <span>
+                                Nome Completo
+                            </span>
+
+                            <strong id="perfilNome">
+                                -
+                            </strong>
+
+                        </div>
+
+                        <div class="perfil-campo">
+
+                            <span>
+                                E-mail
+                            </span>
+
+                            <strong id="perfilEmail">
+                                -
+                            </strong>
+
+                        </div>
+
+                        <div class="perfil-campo">
+
+                            <span>
+                                Perfil de Acesso
+                            </span>
+
+                            <strong id="perfilTipo">
+                                -
+                            </strong>
+
+                        </div>
+
+                        <div class="perfil-campo">
+
+                            <span>
+                                Plano Contratado
+                            </span>
+
+                            <strong id="perfilPlano">
+                                -
+                            </strong>
+
+                        </div>
+
+                        <div class="perfil-campo">
+
+                            <span>
+                                Status da Conta
+                            </span>
+
+                            <strong id="perfilStatus">
+                                -
+                            </strong>
+
+                        </div>
+
+                        <div class="perfil-campo">
+
+                            <span>
+                                Término do Trial
+                            </span>
+
+                            <strong id="perfilTrial">
+                                -
+                            </strong>
+
+                        </div>
+
+                        <div class="perfil-campo">
+
+                            <span>
+                                Último Acesso
+                            </span>
+
+                            <strong id="perfilUltimoLogin">
+                                -
+                            </strong>
+
+                        </div>
+
+                        <div class="perfil-campo">
+
+                            <span>
+                                Vencimento da Assinatura
+                            </span>
+
+                            <strong id="perfilVencimento">
+                                Não informado
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                    <!-- BOTÕES -->
+
+                    <div class="perfil-acoes">
+
+                        <a
+                            href="index.html"
+                            class="btn btn-voltar"
+                        >
+                            🏠 Voltar ao Início
+                        </a>
+
+                        <button
+                            type="button"
+                            id="btnSairPerfil"
+                            class="btn btn-sair-perfil"
+                        >
+                            🚪 Sair
+                        </button>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </main>
+
+        <footer>
+
+            <p>
+                © 2026 — Descomplica o CRU
+            </p>
+
+        </footer>
+
+    </div>
+
+    <!-- ==========================================
+         SCRIPTS
+    ========================================== -->
+
+    <script src="menu.js"></script>
+
+    <script
+        type="module"
+        src="controle-acesso.js"
+    ></script>
+
+    <script type="module">
+
+        import {
+            auth,
+            db
+        } from "./firebase-config.js";
+
+        import {
+            onAuthStateChanged,
+            signOut
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+        import {
+            doc,
+            getDoc
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        /* ==========================================
+           ELEMENTOS
+        ========================================== */
+
+        const elemento = (id) =>
+            document.getElementById(id);
+
+        /* ==========================================
+           FORMATAR DATA
+        ========================================== */
+
+        function formatarDataFirebase(
+            valor,
+            incluirHora = false
+        ) {
+
+            if (!valor) {
+                return "-";
+            }
+
+            try {
+
+                const data =
+                    typeof valor.toDate === "function"
+                        ? valor.toDate()
+                        : new Date(valor);
+
+                if (
+                    Number.isNaN(
+                        data.getTime()
+                    )
+                ) {
+                    return "-";
+                }
+
+                if (incluirHora) {
+
+                    return data.toLocaleString(
+                        "pt-BR"
+                    );
+
+                }
+
+                return data.toLocaleDateString(
+                    "pt-BR"
+                );
+
+            } catch (erro) {
+
+                console.error(
+                    "Erro ao formatar data:",
+                    erro
+                );
+
+                return "-";
+
+            }
+
+        }
+
+        /* ==========================================
+           PREENCHER CAMPO
+        ========================================== */
+
+        function preencherCampo(
+            id,
+            valor
+        ) {
+
+            const campo =
+                elemento(id);
+
+            if (!campo) {
+                return;
+            }
+
+            campo.textContent =
+                valor === undefined ||
+                valor === null ||
+                valor === ""
+                    ? "-"
+                    : String(valor);
+
+        }
+
+        /* ==========================================
+           CARREGAR PERFIL
+        ========================================== */
+
+        async function carregarPerfil(user) {
+
+            const estado =
+                elemento("estadoPerfil");
+
+            const dadosPerfil =
+                elemento("dadosPerfil");
+
+            dadosPerfil.hidden = true;
+
+            estado.textContent =
+                "Carregando informações...";
+
+            try {
+
+                const usuarioRef =
+                    doc(
+                        db,
+                        "usuarios",
+                        user.uid
+                    );
+
+                const usuarioSnap =
+                    await getDoc(
+                        usuarioRef
+                    );
+
+                if (!usuarioSnap.exists()) {
+
+                    estado.textContent =
+                        "Cadastro não encontrado. Entre em contato com o suporte.";
+
+                    return;
+
+                }
+
+                const dados =
+                    usuarioSnap.data();
+
+                /* NOME */
+
+                preencherCampo(
+                    "perfilNome",
+                    dados.nome ||
+                    user.displayName ||
+                    "-"
+                );
+
+                /* EMAIL */
+
+                preencherCampo(
+                    "perfilEmail",
+                    user.email ||
+                    dados.email ||
+                    "-"
+                );
+
+                /* PERFIL */
+
+                preencherCampo(
+                    "perfilTipo",
+                    dados.perfil ||
+                    "usuario"
+                );
+
+                /* PLANO */
+
+                preencherCampo(
+                    "perfilPlano",
+                    dados.plano ||
+                    "Não informado"
+                );
+
+                /* STATUS */
+
+                preencherCampo(
+                    "perfilStatus",
+                    dados.status ||
+                    "Não informado"
+                );
+
+                /* TRIAL */
+
+                preencherCampo(
+                    "perfilTrial",
+                    formatarDataFirebase(
+                        dados.trialFim
+                    )
+                );
+
+                /* ÚLTIMO LOGIN */
+
+                preencherCampo(
+                    "perfilUltimoLogin",
+                    formatarDataFirebase(
+                        dados.ultimoLogin,
+                        true
+                    )
+                );
+
+                /* VENCIMENTO */
+
+                preencherCampo(
+                    "perfilVencimento",
+                    dados.assinaturaFim
+                        ? formatarDataFirebase(
+                            dados.assinaturaFim
+                        )
+                        : "Não informado"
+                );
+
+                dadosPerfil.hidden = false;
+
+                estado.textContent =
+                    "Informações da sua conta";
+
+            } catch (erro) {
+
+                console.error(
+                    "Erro ao carregar perfil:",
+                    erro
+                );
+
+                estado.textContent =
+                    "Não foi possível carregar seus dados. Verifique sua conexão ou permissões.";
+
+            }
+
+        }
+
+        /* ==========================================
+           SAIR
+        ========================================== */
+
+        elemento("btnSairPerfil")
+            .addEventListener(
+                "click",
+                async () => {
+
+                    try {
+
+                        await signOut(auth);
+
+                        window.location.replace(
+                            "index.html"
+                        );
+
+                    } catch (erro) {
+
+                        console.error(
+                            "Erro ao sair:",
+                            erro
+                        );
+
+                        alert(
+                            "Não foi possível encerrar a sessão."
+                        );
+
+                    }
+
+                }
+            );
+
+        /* ==========================================
+           MONITORAR LOGIN
+        ========================================== */
+
+        onAuthStateChanged(
+            auth,
+            async (user) => {
+
+                if (!user) {
+                    return;
+                }
+
+                await carregarPerfil(
+                    user
+                );
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>
