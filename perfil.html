@@ -2,7 +2,6 @@
 <html lang="pt-BR">
 
 <head>
-
     <meta charset="UTF-8">
 
     <meta name="viewport"
@@ -17,11 +16,9 @@
 
     <link rel="stylesheet" href="style.css">
 
-    <link
-        rel="icon"
-        type="image/png"
-        href="favicon.png"
-    >
+    <link rel="icon"
+          type="image/png"
+          href="favicon.png">
 
     <style>
 
@@ -40,46 +37,48 @@
         .perfil-cabecalho {
             display: flex;
             align-items: center;
-            gap: 20px;
+            gap: 18px;
             margin-bottom: 25px;
         }
 
         .perfil-avatar {
-            width: 75px;
-            height: 75px;
+            width: 65px;
+            height: 65px;
             border-radius: 50%;
             background: #0f766e;
-            color: white;
+            color: #ffffff;
+
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 35px;
+
+            font-size: 28px;
             flex-shrink: 0;
         }
 
         .perfil-cabecalho h2 {
             color: #0f766e;
-            font-size: 22px;
+            font-size: 20px;
             margin-bottom: 5px;
         }
 
         .perfil-cabecalho p {
             color: #64748b;
-            font-size: 14px;
+            font-size: 13px;
         }
 
         .perfil-grid {
             display: grid;
             grid-template-columns:
-                repeat(auto-fit, minmax(240px, 1fr));
-            gap: 18px;
+                repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
         }
 
         .perfil-campo {
             background: #ffffff;
             border: 1px solid #dce5dc;
-            border-radius: 12px;
-            padding: 18px;
+            border-radius: 10px;
+            padding: 16px;
             min-width: 0;
         }
 
@@ -93,7 +92,7 @@
         .perfil-campo strong {
             display: block;
             color: #2e5e2e;
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 600;
             overflow-wrap: anywhere;
         }
@@ -102,17 +101,25 @@
             display: flex;
             flex-wrap: wrap;
             gap: 12px;
-            margin-top: 25px;
+            margin-top: 22px;
         }
 
         .perfil-acoes .btn {
             width: auto;
             margin: 0;
+            padding: 10px 18px;
+            font-size: 13px;
             text-decoration: none;
         }
 
+        .perfil-acoes .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
         .btn-voltar {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
             background: #3a7a3a;
         }
 
@@ -127,10 +134,10 @@
         .perfil-status {
             margin-bottom: 20px;
             color: #64748b;
-            font-size: 14px;
+            font-size: 13px;
         }
 
-        .perfil-grid[hidden] {
+        .perfil-conteudo[hidden] {
             display: none;
         }
 
@@ -141,8 +148,13 @@
             }
 
             .perfil-cabecalho {
-                flex-direction: column;
-                text-align: center;
+                gap: 12px;
+            }
+
+            .perfil-avatar {
+                width: 50px;
+                height: 50px;
+                font-size: 22px;
             }
 
             .perfil-grid {
@@ -157,89 +169,67 @@
 
 <body data-modulo="perfil">
 
-    <!-- ==========================================
-         MENU LATERAL
-    ========================================== -->
+    <!-- MENU LATERAL -->
 
     <aside class="sidebar">
 
         <button
             type="button"
             class="toggle-menu"
-            onclick="toggleMenu()"
-        >
+            onclick="toggleMenu()">
             ☰
         </button>
 
         <nav>
 
             <a href="index.html">
-
                 <span class="menu-icon">🏠</span>
                 <span class="menu-text">Início</span>
-
             </a>
 
             <a href="#" id="menuEnquadramento">
-
                 <span class="menu-icon">🌾</span>
                 <span class="menu-text">Enquadramento</span>
-
             </a>
 
             <a href="#" id="menuCredIA">
-
                 <span class="menu-icon">🤖</span>
                 <span class="menu-text">CredIA Rural</span>
-
             </a>
 
             <a href="#" id="menuEmpreendimento">
-
                 <span class="menu-icon">🚜</span>
                 <span class="menu-text">Empreendimento</span>
-
             </a>
 
             <a href="#" id="menuSimulador">
-
                 <span class="menu-icon">💰</span>
                 <span class="menu-text">Simulador</span>
-
             </a>
 
             <a href="#" id="menuAmbiental">
-
                 <span class="menu-icon">🌳</span>
                 <span class="menu-text">Ambiental</span>
-
             </a>
 
             <a href="#" id="menuDownloads">
-
                 <span class="menu-icon">📥</span>
                 <span class="menu-text">Downloads</span>
-
             </a>
 
             <a
                 id="menuAdmin"
                 href="admin.html"
-                style="display:none;"
-            >
-
+                style="display:none;">
                 <span class="menu-icon">⚙️</span>
                 <span class="menu-text">Administração</span>
-
             </a>
 
         </nav>
 
     </aside>
 
-    <!-- ==========================================
-         CONTEÚDO PRINCIPAL
-    ========================================== -->
+    <!-- CONTEÚDO PRINCIPAL -->
 
     <div class="content">
 
@@ -247,14 +237,12 @@
 
             <div class="topo-sistema">
 
-                <h1>
-                    👤 Meu Perfil
-                </h1>
+                <h1>👤 Meu Perfil</h1>
 
                 <div
                     id="areaUsuario"
-                    class="area-usuario"
-                ></div>
+                    class="area-usuario">
+                </div>
 
             </div>
 
@@ -267,12 +255,9 @@
             <section
                 id="areaRestrita"
                 class="card"
-                style="display:none;"
-            >
+                style="display:none;">
 
-                <h2>
-                    🔒 Área Restrita
-                </h2>
+                <h2>🔒 Área Restrita</h2>
 
                 <p>
                     Faça login para visualizar
@@ -280,9 +265,9 @@
                 </p>
 
                 <button
+                    type="button"
                     class="btn"
-                    onclick="window.location.href='login.html'"
-                >
+                    onclick="window.location.href='login.html'">
                     👤 Entrar
                 </button>
 
@@ -292,194 +277,226 @@
 
             <div
                 id="conteudoProtegido"
-                style="display:none;"
-            >
+                style="display:none;">
 
-                <section class="perfil-container">
+                <p
+                    id="estadoPerfil"
+                    class="perfil-status"
+                    role="status"
+                    aria-live="polite">
+                    Carregando informações...
+                </p>
 
-                    <div class="perfil-cabecalho">
+                <div
+                    id="dadosPerfil"
+                    class="perfil-conteudo"
+                    hidden>
 
-                        <div class="perfil-avatar">
-                            👤
-                        </div>
+                    <!-- ==================================
+                         DADOS PESSOAIS
+                    ================================== -->
 
-                        <div>
+                    <section class="perfil-container">
 
-                            <h2>
-                                Minha Conta
-                            </h2>
+                        <div class="perfil-cabecalho">
 
-                            <p>
-                                Informações cadastrais
-                                e detalhes da assinatura.
-                            </p>
+                            <div class="perfil-avatar">
+                                👤
+                            </div>
 
-                        </div>
-
-                    </div>
-
-                    <p
-                        id="estadoPerfil"
-                        class="perfil-status"
-                        role="status"
-                        aria-live="polite"
-                    >
-                        Carregando informações...
-                    </p>
-
-                    <!-- DADOS DO USUÁRIO -->
-
-                    <div
-                        id="dadosPerfil"
-                        class="perfil-grid"
-                        hidden
-                    >
-
-                        <div class="perfil-campo">
-
-                            <span>
-                                Nome Completo
-                            </span>
-
-                            <strong id="perfilNome">
-                                -
-                            </strong>
+                            <div>
+                                <h2>Dados Pessoais</h2>
+                                <p>
+                                    Informações cadastrais
+                                    da sua conta.
+                                </p>
+                            </div>
 
                         </div>
 
-                        <div class="perfil-campo">
+                        <div class="perfil-grid">
 
-                            <span>
-                                E-mail
-                            </span>
+                            <div class="perfil-campo">
+                                <span>Nome Completo</span>
+                                <strong id="perfilNome">-</strong>
+                            </div>
 
-                            <strong id="perfilEmail">
-                                -
-                            </strong>
+                            <div class="perfil-campo">
+                                <span>E-mail</span>
+                                <strong id="perfilEmail">-</strong>
+                            </div>
 
-                        </div>
-
-                        <div class="perfil-campo">
-
-                            <span>
-                                Perfil de Acesso
-                            </span>
-
-                            <strong id="perfilTipo">
-                                -
-                            </strong>
+                            <div class="perfil-campo">
+                                <span>Telefone</span>
+                                <strong id="perfilTelefone">
+                                    Não informado
+                                </strong>
+                            </div>
 
                         </div>
 
-                        <div class="perfil-campo">
+                        <div class="perfil-acoes">
 
-                            <span>
-                                Plano Contratado
-                            </span>
-
-                            <strong id="perfilPlano">
-                                -
-                            </strong>
-
-                        </div>
-
-                        <div class="perfil-campo">
-
-                            <span>
-                                Status da Conta
-                            </span>
-
-                            <strong id="perfilStatus">
-                                -
-                            </strong>
+                            <button
+                                type="button"
+                                class="btn"
+                                id="btnEditarDados"
+                                disabled
+                                title="Funcionalidade em desenvolvimento">
+                                ✏️ Editar Dados
+                            </button>
 
                         </div>
 
-                        <div class="perfil-campo">
+                    </section>
 
-                            <span>
-                                Término do Trial
-                            </span>
+                    <!-- ==================================
+                         MINHA ASSINATURA
+                    ================================== -->
 
-                            <strong id="perfilTrial">
-                                -
-                            </strong>
+                    <section class="perfil-container">
 
-                        </div>
+                        <div class="perfil-cabecalho">
 
-                        <div class="perfil-campo">
+                            <div class="perfil-avatar">
+                                💳
+                            </div>
 
-                            <span>
-                                Último Acesso
-                            </span>
-
-                            <strong id="perfilUltimoLogin">
-                                -
-                            </strong>
-
-                        </div>
-
-                        <div class="perfil-campo">
-
-                            <span>
-                                Vencimento da Assinatura
-                            </span>
-
-                            <strong id="perfilVencimento">
-                                Não informado
-                            </strong>
+                            <div>
+                                <h2>Minha Assinatura</h2>
+                                <p>
+                                    Informações do seu plano
+                                    e acesso à plataforma.
+                                </p>
+                            </div>
 
                         </div>
 
-                    </div>
+                        <div class="perfil-grid">
 
-                    <!-- BOTÕES -->
+                            <div class="perfil-campo">
+                                <span>Plano Contratado</span>
+                                <strong id="perfilPlano">-</strong>
+                            </div>
 
-                    <div class="perfil-acoes">
+                            <div class="perfil-campo">
+                                <span>Status da Conta</span>
+                                <strong id="perfilStatus">-</strong>
+                            </div>
 
-                        <a
-                            href="index.html"
-                            class="btn btn-voltar"
-                        >
-                            🏠 Voltar ao Início
-                        </a>
+                            <div class="perfil-campo">
+                                <span>Perfil de Acesso</span>
+                                <strong id="perfilTipo">-</strong>
+                            </div>
 
-                        <button
-                            type="button"
-                            id="btnSairPerfil"
-                            class="btn btn-sair-perfil"
-                        >
-                            🚪 Sair
-                        </button>
+                            <div class="perfil-campo">
+                                <span>Vencimento da Assinatura</span>
+                                <strong id="perfilVencimento">
+                                    Não informado
+                                </strong>
+                            </div>
 
-                    </div>
+                            <div class="perfil-campo">
+                                <span>Término do Trial</span>
+                                <strong id="perfilTrial">-</strong>
+                            </div>
 
-                </section>
+                        </div>
+
+                        <div class="perfil-acoes">
+
+                            <button
+                                type="button"
+                                class="btn"
+                                id="btnGerenciarAssinatura"
+                                disabled
+                                title="Funcionalidade em desenvolvimento">
+                                💳 Gerenciar Assinatura
+                            </button>
+
+                        </div>
+
+                    </section>
+
+                    <!-- ==================================
+                         SEGURANÇA DA CONTA
+                    ================================== -->
+
+                    <section class="perfil-container">
+
+                        <div class="perfil-cabecalho">
+
+                            <div class="perfil-avatar">
+                                🔐
+                            </div>
+
+                            <div>
+                                <h2>Segurança da Conta</h2>
+                                <p>
+                                    Informações de acesso
+                                    e segurança.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <div class="perfil-grid">
+
+                            <div class="perfil-campo">
+                                <span>Último Acesso</span>
+                                <strong id="perfilUltimoLogin">-</strong>
+                            </div>
+
+                        </div>
+
+                        <div class="perfil-acoes">
+
+                            <button
+                                type="button"
+                                class="btn"
+                                id="btnAlterarSenha"
+                                disabled
+                                title="Funcionalidade em desenvolvimento">
+                                🔑 Alterar Senha
+                            </button>
+
+                            <button
+                                type="button"
+                                class="btn btn-sair-perfil"
+                                id="btnSairPerfil">
+                                🚪 Sair da Conta
+                            </button>
+
+                            <a
+                                href="index.html"
+                                class="btn btn-voltar">
+                                🏠 Voltar ao Início
+                            </a>
+
+                        </div>
+
+                    </section>
+
+                </div>
 
             </div>
 
         </main>
 
         <footer>
-
-            <p>
-                © 2026 — Descomplica o CRU
-            </p>
-
+            <p>© 2026 — Descomplica o CRU</p>
         </footer>
 
     </div>
 
-    <!-- ==========================================
-         SCRIPTS
-    ========================================== -->
+    <!-- SCRIPTS -->
 
     <script src="menu.js"></script>
 
     <script
         type="module"
-        src="controle-acesso.js"
-    ></script>
+        src="controle-acesso.js">
+    </script>
 
     <script type="module">
 
@@ -525,25 +542,13 @@
                         ? valor.toDate()
                         : new Date(valor);
 
-                if (
-                    Number.isNaN(
-                        data.getTime()
-                    )
-                ) {
+                if (Number.isNaN(data.getTime())) {
                     return "-";
                 }
 
-                if (incluirHora) {
-
-                    return data.toLocaleString(
-                        "pt-BR"
-                    );
-
-                }
-
-                return data.toLocaleDateString(
-                    "pt-BR"
-                );
+                return incluirHora
+                    ? data.toLocaleString("pt-BR")
+                    : data.toLocaleDateString("pt-BR");
 
             } catch (erro) {
 
@@ -562,13 +567,9 @@
            PREENCHER CAMPO
         ========================================== */
 
-        function preencherCampo(
-            id,
-            valor
-        ) {
+        function preencherCampo(id, valor) {
 
-            const campo =
-                elemento(id);
+            const campo = elemento(id);
 
             if (!campo) {
                 return;
@@ -610,9 +611,7 @@
                     );
 
                 const usuarioSnap =
-                    await getDoc(
-                        usuarioRef
-                    );
+                    await getDoc(usuarioRef);
 
                 if (!usuarioSnap.exists()) {
 
@@ -626,7 +625,7 @@
                 const dados =
                     usuarioSnap.data();
 
-                /* NOME */
+                /* DADOS PESSOAIS */
 
                 preencherCampo(
                     "perfilNome",
@@ -635,8 +634,6 @@
                     "-"
                 );
 
-                /* EMAIL */
-
                 preencherCampo(
                     "perfilEmail",
                     user.email ||
@@ -644,7 +641,13 @@
                     "-"
                 );
 
-                /* PERFIL */
+                preencherCampo(
+                    "perfilTelefone",
+                    dados.telefone ||
+                    "Não informado"
+                );
+
+                /* MINHA ASSINATURA */
 
                 preencherCampo(
                     "perfilTipo",
@@ -652,23 +655,17 @@
                     "usuario"
                 );
 
-                /* PLANO */
-
                 preencherCampo(
                     "perfilPlano",
                     dados.plano ||
                     "Não informado"
                 );
 
-                /* STATUS */
-
                 preencherCampo(
                     "perfilStatus",
                     dados.status ||
                     "Não informado"
                 );
-
-                /* TRIAL */
 
                 preencherCampo(
                     "perfilTrial",
@@ -677,18 +674,6 @@
                     )
                 );
 
-                /* ÚLTIMO LOGIN */
-
-                preencherCampo(
-                    "perfilUltimoLogin",
-                    formatarDataFirebase(
-                        dados.ultimoLogin,
-                        true
-                    )
-                );
-
-                /* VENCIMENTO */
-
                 preencherCampo(
                     "perfilVencimento",
                     dados.assinaturaFim
@@ -696,6 +681,16 @@
                             dados.assinaturaFim
                         )
                         : "Não informado"
+                );
+
+                /* SEGURANÇA */
+
+                preencherCampo(
+                    "perfilUltimoLogin",
+                    formatarDataFirebase(
+                        dados.ultimoLogin,
+                        true
+                    )
                 );
 
                 dadosPerfil.hidden = false;
@@ -718,7 +713,7 @@
         }
 
         /* ==========================================
-           SAIR
+           SAIR DA CONTA
         ========================================== */
 
         elemento("btnSairPerfil")
@@ -762,9 +757,7 @@
                     return;
                 }
 
-                await carregarPerfil(
-                    user
-                );
+                await carregarPerfil(user);
 
             }
         );
