@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 
 <head>
+
     <meta charset="UTF-8">
 
     <meta name="viewport"
@@ -16,14 +17,16 @@
 
     <link rel="stylesheet" href="style.css">
 
-    <link rel="icon"
-          type="image/png"
-          href="favicon.png">
+    <link
+        rel="icon"
+        type="image/png"
+        href="favicon.png"
+    >
 
     <style>
 
         /* ==========================================
-           PERFIL
+           PERFIL DO USUÁRIO
         ========================================== */
 
         .perfil-container {
@@ -67,6 +70,10 @@
             font-size: 13px;
         }
 
+        /* ==========================================
+           GRID
+        ========================================== */
+
         .perfil-grid {
             display: grid;
             grid-template-columns:
@@ -75,14 +82,15 @@
         }
 
         .perfil-campo {
-            background: white;
+            background: #ffffff;
             border: 1px solid #dce5dc;
             border-radius: 10px;
             padding: 16px;
             min-width: 0;
         }
 
-        .perfil-campo span {
+        .perfil-campo span,
+        .perfil-campo label {
             display: block;
             color: #64748b;
             font-size: 12px;
@@ -93,8 +101,51 @@
             display: block;
             color: #2e5e2e;
             font-size: 14px;
+            font-weight: 600;
             overflow-wrap: anywhere;
         }
+
+        /* ==========================================
+           CAMPOS EDITÁVEIS
+        ========================================== */
+
+        .perfil-campo input {
+            width: 100%;
+            height: 40px;
+
+            padding: 8px 10px;
+
+            border: 1px solid transparent;
+            border-radius: 8px;
+
+            background: transparent;
+            color: #2e5e2e;
+
+            font-family: 'Poppins', Arial, sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+
+            outline: none;
+        }
+
+        .perfil-campo input[readonly] {
+            cursor: default;
+        }
+
+        .perfil-campo input:not([readonly]) {
+            background: #ffffff;
+            border-color: #16a085;
+            color: #2f3e2f;
+        }
+
+        .perfil-campo input:not([readonly]):focus {
+            box-shadow:
+                0 0 0 3px rgba(22,160,133,0.15);
+        }
+
+        /* ==========================================
+           BOTÕES
+        ========================================== */
 
         .perfil-acoes {
             display: flex;
@@ -111,6 +162,15 @@
             text-decoration: none;
         }
 
+        .perfil-acoes [hidden] {
+            display: none !important;
+        }
+
+        .perfil-acoes button:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
         .btn-sair-perfil {
             background: #c0392b;
         }
@@ -119,44 +179,22 @@
             background: #922b21;
         }
 
+        .btn-cancelar {
+            background: #64748b;
+        }
+
+        .btn-cancelar:hover {
+            background: #475569;
+        }
+
+        /* ==========================================
+           MENSAGENS
+        ========================================== */
+
         .perfil-status {
             margin-bottom: 20px;
             color: #64748b;
             font-size: 13px;
-        }
-
-        /* ==========================================
-           FORMULÁRIO DE EDIÇÃO
-        ========================================== */
-
-        #formEditarDados {
-            margin-top: 20px;
-            padding: 20px;
-            background: white;
-            border: 1px solid #dce5dc;
-            border-radius: 12px;
-        }
-
-        #formEditarDados[hidden],
-        #dadosPerfil[hidden] {
-            display: none;
-        }
-
-        #formEditarDados label {
-            display: block;
-            margin-bottom: 6px;
-            font-size: 13px;
-            font-weight: 600;
-        }
-
-        #formEditarDados input {
-            width: 100%;
-            height: 42px;
-            padding: 10px;
-            border: 1px solid #c8d6c8;
-            border-radius: 8px;
-            font-family: 'Poppins', Arial, sans-serif;
-            font-size: 14px;
         }
 
         #mensagemEdicao,
@@ -167,10 +205,13 @@
             line-height: 1.6;
         }
 
-        .perfil-acoes button:disabled {
-            opacity: 0.6;
-            cursor: wait;
+        #dadosPerfil[hidden] {
+            display: none;
         }
+
+        /* ==========================================
+           RESPONSIVO
+        ========================================== */
 
         @media (max-width: 600px) {
 
@@ -196,14 +237,17 @@
 
 <body data-modulo="perfil">
 
-    <!-- MENU LATERAL -->
+    <!-- ==========================================
+         MENU LATERAL
+    ========================================== -->
 
     <aside class="sidebar">
 
         <button
             type="button"
             class="toggle-menu"
-            onclick="toggleMenu()">
+            onclick="toggleMenu()"
+        >
             ☰
         </button>
 
@@ -247,7 +291,8 @@
             <a
                 id="menuAdmin"
                 href="admin.html"
-                style="display:none;">
+                style="display:none;"
+            >
                 <span class="menu-icon">⚙️</span>
                 <span class="menu-text">Administração</span>
             </a>
@@ -256,7 +301,9 @@
 
     </aside>
 
-    <!-- CONTEÚDO -->
+    <!-- ==========================================
+         CONTEÚDO PRINCIPAL
+    ========================================== -->
 
     <div class="content">
 
@@ -264,12 +311,14 @@
 
             <div class="topo-sistema">
 
-                <h1>👤 Meu Perfil</h1>
+                <h1>
+                    👤 Meu Perfil
+                </h1>
 
                 <div
                     id="areaUsuario"
-                    class="area-usuario">
-                </div>
+                    class="area-usuario"
+                ></div>
 
             </div>
 
@@ -282,7 +331,8 @@
             <section
                 id="areaRestrita"
                 class="card"
-                style="display:none;">
+                style="display:none;"
+            >
 
                 <h2>🔒 Área Restrita</h2>
 
@@ -294,7 +344,8 @@
                 <button
                     type="button"
                     class="btn"
-                    onclick="window.location.href='login.html'">
+                    onclick="window.location.href='login.html'"
+                >
                     👤 Entrar
                 </button>
 
@@ -304,13 +355,15 @@
 
             <div
                 id="conteudoProtegido"
-                style="display:none;">
+                style="display:none;"
+            >
 
                 <p
                     id="estadoPerfil"
                     class="perfil-status"
                     role="status"
-                    aria-live="polite">
+                    aria-live="polite"
+                >
                     Carregando informações...
                 </p>
 
@@ -329,54 +382,23 @@
                             </div>
 
                             <div>
+
                                 <h2>Dados Pessoais</h2>
+
                                 <p>
                                     Informações cadastrais
                                     da sua conta.
                                 </p>
+
                             </div>
 
                         </div>
 
-                        <div class="perfil-grid">
-
-                            <div class="perfil-campo">
-                                <span>Nome Completo</span>
-                                <strong id="perfilNome">-</strong>
-                            </div>
-
-                            <div class="perfil-campo">
-                                <span>E-mail</span>
-                                <strong id="perfilEmail">-</strong>
-                            </div>
-
-                            <div class="perfil-campo">
-                                <span>Telefone</span>
-                                <strong id="perfilTelefone">
-                                    Não informado
-                                </strong>
-                            </div>
-
-                        </div>
-
-                        <div class="perfil-acoes">
-
-                            <button
-                                type="button"
-                                class="btn"
-                                id="btnEditarDados">
-                                ✏️ Editar Dados
-                            </button>
-
-                        </div>
-
-                        <!-- FORMULÁRIO DE EDIÇÃO -->
-
-                        <form id="formEditarDados" hidden>
+                        <form id="formEditarDados">
 
                             <div class="perfil-grid">
 
-                                <div>
+                                <div class="perfil-campo">
 
                                     <label for="editarNome">
                                         Nome Completo
@@ -386,12 +408,14 @@
                                         type="text"
                                         id="editarNome"
                                         maxlength="100"
+                                        autocomplete="name"
+                                        readonly
                                         required
                                     >
 
                                 </div>
 
-                                <div>
+                                <div class="perfil-campo">
 
                                     <label for="editarEmail">
                                         E-mail
@@ -400,12 +424,14 @@
                                     <input
                                         type="email"
                                         id="editarEmail"
+                                        autocomplete="email"
+                                        readonly
                                         required
                                     >
 
                                 </div>
 
-                                <div>
+                                <div class="perfil-campo">
 
                                     <label for="editarTelefone">
                                         Telefone
@@ -414,8 +440,9 @@
                                     <input
                                         type="tel"
                                         id="editarTelefone"
-                                        placeholder="(49) 99999-9999"
                                         maxlength="20"
+                                        autocomplete="tel"
+                                        readonly
                                     >
 
                                 </div>
@@ -425,16 +452,28 @@
                             <div class="perfil-acoes">
 
                                 <button
+                                    type="button"
+                                    class="btn"
+                                    id="btnEditarDados"
+                                >
+                                    ✏️ Editar Dados
+                                </button>
+
+                                <button
                                     type="submit"
                                     class="btn"
-                                    id="btnSalvarDados">
+                                    id="btnSalvarDados"
+                                    hidden
+                                >
                                     💾 Salvar Alterações
                                 </button>
 
                                 <button
                                     type="button"
-                                    class="btn"
-                                    id="btnCancelarEdicao">
+                                    class="btn btn-cancelar"
+                                    id="btnCancelarEdicao"
+                                    hidden
+                                >
                                     Cancelar
                                 </button>
 
@@ -442,8 +481,9 @@
 
                             <p
                                 id="mensagemEdicao"
-                                role="status">
-                            </p>
+                                role="status"
+                                aria-live="polite"
+                            ></p>
 
                         </form>
 
@@ -540,20 +580,23 @@
                             <button
                                 type="button"
                                 class="btn"
-                                id="btnAlterarSenha">
+                                id="btnAlterarSenha"
+                            >
                                 🔑 Alterar Senha
                             </button>
 
                             <button
                                 type="button"
                                 class="btn btn-sair-perfil"
-                                id="btnSairPerfil">
+                                id="btnSairPerfil"
+                            >
                                 🚪 Sair da Conta
                             </button>
 
                             <a
                                 href="index.html"
-                                class="btn">
+                                class="btn"
+                            >
                                 🏠 Voltar ao Início
                             </a>
 
@@ -561,8 +604,9 @@
 
                         <p
                             id="mensagemSenha"
-                            role="status">
-                        </p>
+                            role="status"
+                            aria-live="polite"
+                        ></p>
 
                     </section>
 
@@ -573,19 +617,25 @@
         </main>
 
         <footer>
-            <p>© 2026 — Descomplica o CRU</p>
+
+            <p>
+                © 2026 — Descomplica o CRU
+            </p>
+
         </footer>
 
     </div>
 
-    <!-- SCRIPTS -->
+    <!-- ==========================================
+         SCRIPTS
+    ========================================== -->
 
     <script src="menu.js"></script>
 
     <script
         type="module"
-        src="controle-acesso.js">
-    </script>
+        src="controle-acesso.js"
+    ></script>
 
     <script type="module">
 
@@ -599,7 +649,8 @@
             signOut,
             updateProfile,
             verifyBeforeUpdateEmail,
-            sendPasswordResetEmail
+            sendPasswordResetEmail,
+            reload
         } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
         import {
@@ -635,7 +686,9 @@
                         ? valor.toDate()
                         : new Date(valor);
 
-                if (Number.isNaN(data.getTime())) {
+                if (
+                    Number.isNaN(data.getTime())
+                ) {
                     return "-";
                 }
 
@@ -644,6 +697,11 @@
                 );
 
             } catch (erro) {
+
+                console.error(
+                    "Erro ao formatar data:",
+                    erro
+                );
 
                 return "-";
 
@@ -657,7 +715,8 @@
 
         function preencherCampo(id, valor) {
 
-            const campo = elemento(id);
+            const campo =
+                elemento(id);
 
             if (!campo) {
                 return;
@@ -669,6 +728,58 @@
                 valor === ""
                     ? "-"
                     : String(valor);
+
+        }
+
+        /* ==========================================
+           MODO DE EDIÇÃO
+        ========================================== */
+
+        function ativarEdicao(ativo) {
+
+            const campos = [
+                "editarNome",
+                "editarEmail",
+                "editarTelefone"
+            ];
+
+            campos.forEach(id => {
+
+                elemento(id).readOnly = !ativo;
+
+            });
+
+            elemento("btnEditarDados").hidden =
+                ativo;
+
+            elemento("btnSalvarDados").hidden =
+                !ativo;
+
+            elemento("btnCancelarEdicao").hidden =
+                !ativo;
+
+        }
+
+        /* ==========================================
+           RESTAURAR CAMPOS
+        ========================================== */
+
+        function restaurarCampos() {
+
+            if (!usuarioAtual || !dadosAtuais) {
+                return;
+            }
+
+            elemento("editarNome").value =
+                dadosAtuais.nome ||
+                usuarioAtual.displayName ||
+                "";
+
+            elemento("editarEmail").value =
+                usuarioAtual.email || "";
+
+            elemento("editarTelefone").value =
+                dadosAtuais.telefone || "";
 
         }
 
@@ -690,6 +801,8 @@
                 "Carregando informações...";
 
             try {
+
+                await reload(user);
 
                 const usuarioRef =
                     doc(
@@ -718,47 +831,22 @@
 
                 /* DADOS PESSOAIS */
 
-                const nome =
+                elemento("editarNome").value =
                     dados.nome ||
                     user.displayName ||
-                    "-";
-
-                const email =
-                    user.email ||
-                    dados.email ||
-                    "-";
-
-                const telefone =
-                    dados.telefone ||
-                    "Não informado";
-
-                preencherCampo(
-                    "perfilNome",
-                    nome
-                );
-
-                preencherCampo(
-                    "perfilEmail",
-                    email
-                );
-
-                preencherCampo(
-                    "perfilTelefone",
-                    telefone
-                );
-
-                /* FORMULÁRIO */
-
-                elemento("editarNome").value =
-                    nome === "-" ? "" : nome;
+                    "";
 
                 elemento("editarEmail").value =
-                    email === "-" ? "" : email;
+                    user.email ||
+                    dados.email ||
+                    "";
 
                 elemento("editarTelefone").value =
                     dados.telefone || "";
 
-                /* ASSINATURA */
+                ativarEdicao(false);
+
+                /* MINHA ASSINATURA */
 
                 preencherCampo(
                     "perfilPlano",
@@ -786,6 +874,24 @@
                 estado.textContent =
                     "Informações da sua conta";
 
+                /* MENSAGEM APÓS RECARREGAR */
+
+                const mensagemSalva =
+                    sessionStorage.getItem(
+                        "mensagemPerfil"
+                    );
+
+                if (mensagemSalva) {
+
+                    estado.textContent =
+                        mensagemSalva;
+
+                    sessionStorage.removeItem(
+                        "mensagemPerfil"
+                    );
+
+                }
+
             } catch (erro) {
 
                 console.error(
@@ -801,16 +907,19 @@
         }
 
         /* ==========================================
-           ABRIR EDIÇÃO
+           EDITAR DADOS
         ========================================== */
 
         elemento("btnEditarDados").addEventListener(
             "click",
             () => {
 
-                elemento("formEditarDados").hidden = false;
+                ativarEdicao(true);
 
-                elemento("mensagemEdicao").textContent = "";
+                elemento("mensagemEdicao").textContent =
+                    "";
+
+                elemento("editarNome").focus();
 
             }
         );
@@ -823,30 +932,18 @@
             "click",
             () => {
 
-                elemento("formEditarDados").hidden = true;
+                restaurarCampos();
 
-                elemento("mensagemEdicao").textContent = "";
+                ativarEdicao(false);
 
-                if (usuarioAtual && dadosAtuais) {
-
-                    elemento("editarNome").value =
-                        dadosAtuais.nome ||
-                        usuarioAtual.displayName ||
-                        "";
-
-                    elemento("editarEmail").value =
-                        usuarioAtual.email || "";
-
-                    elemento("editarTelefone").value =
-                        dadosAtuais.telefone || "";
-
-                }
+                elemento("mensagemEdicao").textContent =
+                    "";
 
             }
         );
 
         /* ==========================================
-           SALVAR DADOS
+           SALVAR ALTERAÇÕES
         ========================================== */
 
         elemento("formEditarDados").addEventListener(
@@ -855,20 +952,30 @@
 
                 evento.preventDefault();
 
-                const user = auth.currentUser;
+                const user =
+                    auth.currentUser;
 
                 if (!user) {
+
+                    alert(
+                        "Faça login novamente."
+                    );
+
                     return;
+
                 }
 
                 const nome =
-                    elemento("editarNome").value.trim();
+                    elemento("editarNome")
+                        .value.trim();
 
                 const email =
-                    elemento("editarEmail").value.trim();
+                    elemento("editarEmail")
+                        .value.trim();
 
                 const telefone =
-                    elemento("editarTelefone").value.trim();
+                    elemento("editarTelefone")
+                        .value.trim();
 
                 const mensagem =
                     elemento("mensagemEdicao");
@@ -879,7 +986,7 @@
                 if (!nome || !email) {
 
                     mensagem.textContent =
-                        "Informe nome e e-mail válidos.";
+                        "Preencha nome e e-mail corretamente.";
 
                     return;
 
@@ -888,13 +995,18 @@
                 botaoSalvar.disabled = true;
 
                 let dadosSalvos = false;
+                let emailPendente = false;
 
                 try {
 
                     /* SALVAR NOME E TELEFONE */
 
                     await updateDoc(
-                        doc(db, "usuarios", user.uid),
+                        doc(
+                            db,
+                            "usuarios",
+                            user.uid
+                        ),
                         {
                             nome,
                             telefone
@@ -909,29 +1021,24 @@
                         telefone
                     };
 
-                    preencherCampo(
-                        "perfilNome",
-                        nome
-                    );
-
-                    preencherCampo(
-                        "perfilTelefone",
-                        telefone || "Não informado"
-                    );
-
                     /* ATUALIZAR NOME NO AUTH */
 
-                    await updateProfile(user, {
-                        displayName: nome
-                    });
+                    await updateProfile(
+                        user,
+                        {
+                            displayName: nome
+                        }
+                    );
 
-                    /* ALTERAÇÃO DE E-MAIL */
+                    /* VERIFICAR ALTERAÇÃO DE E-MAIL */
 
                     const emailAtual =
-                        (user.email || "").toLowerCase();
+                        (user.email || "")
+                            .toLowerCase();
 
                     if (
-                        email.toLowerCase() !== emailAtual
+                        email.toLowerCase() !==
+                        emailAtual
                     ) {
 
                         await verifyBeforeUpdateEmail(
@@ -939,34 +1046,43 @@
                             email
                         );
 
-                        mensagem.textContent =
-                            "Nome e telefone salvos. Enviamos um link de confirmação para o novo e-mail. A alteração será concluída após a verificação.";
+                        emailPendente = true;
+
+                    }
+
+                    /* MENSAGEM DE SUCESSO */
+
+                    if (emailPendente) {
+
+                        sessionStorage.setItem(
+                            "mensagemPerfil",
+                            "Nome e telefone salvos. Enviamos um link de verificação para o novo e-mail. A alteração será concluída após a confirmação."
+                        );
 
                     } else {
 
-                        mensagem.textContent =
-                            "Dados atualizados com sucesso!";
+                        sessionStorage.setItem(
+                            "mensagemPerfil",
+                            "Dados atualizados com sucesso!"
+                        );
 
                     }
+
+                    /* RECARREGAR A PÁGINA */
+
+                    window.location.reload();
 
                 } catch (erro) {
 
                     console.error(
-                        "Erro ao atualizar dados:",
+                        "Erro ao salvar dados:",
                         erro
                     );
 
-                    if (dadosSalvos) {
-
-                        mensagem.textContent =
-                            "Nome e telefone foram salvos, mas não foi possível concluir a atualização do perfil ou solicitar a mudança de e-mail. Tente novamente após fazer login.";
-
-                    } else {
-
-                        mensagem.textContent =
-                            "Não foi possível salvar os dados. Verifique suas permissões no Firestore.";
-
-                    }
+                    mensagem.textContent =
+                        dadosSalvos
+                            ? "Nome e telefone foram salvos, mas não foi possível concluir a atualização do perfil ou solicitar a mudança de e-mail. Faça login novamente e tente outra vez."
+                            : "Não foi possível salvar os dados. Verifique suas permissões no Firestore.";
 
                 } finally {
 
@@ -985,7 +1101,8 @@
             "click",
             async () => {
 
-                const user = auth.currentUser;
+                const user =
+                    auth.currentUser;
 
                 const mensagem =
                     elemento("mensagemSenha");
@@ -1077,7 +1194,8 @@
 
                 if (!user) {
 
-                    elemento("dadosPerfil").hidden = true;
+                    elemento("dadosPerfil").hidden =
+                        true;
 
                     return;
 
