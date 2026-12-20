@@ -2056,3 +2056,80 @@ html:not(.pagina-inicializada) .content {
    *}
 
 }
+
+/* ==========================================
+   PADRONIZAÇÃO DO BOTÃO DA CONTA
+========================================== */
+
+.area-usuario {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    min-width: 140px;
+    min-height: 38px;
+}
+
+/* Botão provisório e botões definitivos */
+
+.area-usuario .usuario-carregando,
+.area-usuario .btn-login,
+.area-usuario .btn-usuario {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    width: 140px;
+    min-width: 140px;
+    height: 38px;
+
+    padding: 0 12px;
+
+    background: #ffffff;
+    color: #2e5e2e;
+
+    border: 1px solid #dce5dc;
+    border-radius: 8px;
+
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+
+    box-sizing: border-box;
+    white-space: nowrap;
+
+    opacity: 1;
+    transform: none;
+}
+
+/* Evitar mudança visual ao passar o mouse */
+
+.area-usuario .btn-login:hover,
+.area-usuario .btn-usuario:hover {
+    transform: none;
+}
+
+/* RESPONSIVO */
+
+@media (max-width: 600px) {
+
+    .area-usuario {
+        min-width: 120px;
+        min-height: 36px;
+    }
+
+    .area-usuario .usuario-carregando,
+    .area-usuario .btn-login,
+    .area-usuario .btn-usuario {
+        width: 120px;
+        min-width: 120px;
+        height: 36px;
+        font-size: 11px;
+        padding: 0 8px;
+    }
+
+}
