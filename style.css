@@ -1919,3 +1919,41 @@ footer {
     }
 
 }
+
+/* ==========================================
+   RESTAURAÇÃO DO MENU LATERAL
+   EVITAR PISCADA AO CARREGAR
+========================================== */
+
+/* Menu inicialmente recolhido */
+
+html.menu-inicial-recolhido .sidebar {
+    width: 60px;
+    padding: 20px 10px;
+}
+
+/* Ocultar textos do menu */
+
+html.menu-inicial-recolhido .sidebar .menu-text {
+    display: none;
+}
+
+/* Centralizar ícones */
+
+html.menu-inicial-recolhido .sidebar nav a {
+    justify-content: center;
+}
+
+/* Ajustar conteúdo principal */
+
+html.menu-inicial-recolhido .content {
+    margin-left: 60px;
+    width: calc(100% - 60px);
+}
+
+/* Desativar animações durante a inicialização */
+
+html:not(.pagina-inicializada) .sidebar,
+html:not(.pagina-inicializada) .content {
+    transition: none !important;
+}

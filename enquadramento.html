@@ -5,8 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Enquadramento do Produtor Rural</title>
 
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<!-- RESTAURAR MENU ANTES DE EXIBIR A PÁGINA -->
+
+<script>
+    try {
+
+        if (
+            localStorage.getItem("menuRecolhido") === "true"
+        ) {
+
+            document.documentElement.classList.add(
+                "menu-inicial-recolhido"
+            );
+
+        }
+
+    } catch (erro) {
+
+        console.warn(
+            "Não foi possível restaurar a preferência do menu."
+        );
+
+    }
+</script>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
 </head>
 
 <body data-modulo="enquadramento">
@@ -44,33 +69,37 @@
 
             </a>
 
-            <a href="empreendimento.html">
+<a href="#"
+   id="menuEmpreendimento">
 
-                <span class="menu-icon">🚜</span>
-                <span class="menu-text">Empreendimento</span>
+    <span class="menu-icon">🚜</span>
+    <span class="menu-text">Empreendimento</span>
 
-            </a>
+</a>
 
-            <a href="simulador.html">
+<a href="#"
+   id="menuSimulador">
 
-                <span class="menu-icon">💰</span>
-                <span class="menu-text">Simulador</span>
+    <span class="menu-icon">💰</span>
+    <span class="menu-text">Simulador</span>
 
-            </a>
+</a>
 
-            <a href="ambiental.html">
+<a href="#"
+   id="menuAmbiental">
 
-                <span class="menu-icon">🌳</span>
-                <span class="menu-text">Ambiental</span>
+    <span class="menu-icon">🌳</span>
+    <span class="menu-text">Ambiental</span>
 
-            </a>
+</a>
 
-            <a href="downloads.html">
+<a href="#"
+   id="menuDownloads">
 
-                <span class="menu-icon">📥</span>
-                <span class="menu-text">Downloads</span>
+    <span class="menu-icon">📥</span>
+    <span class="menu-text">Downloads</span>
 
-            </a>
+</a>
 
             <a id="menuAdmin"
                href="admin.html"

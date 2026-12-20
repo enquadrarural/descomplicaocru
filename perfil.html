@@ -10,12 +10,42 @@
 
     <title>Meu Perfil - Descomplica o CRU</title>
 
-    <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
-        rel="stylesheet"
-    >
+<!-- ==========================================
+     RESTAURAR MENU ANTES DE EXIBIR A PÁGINA
+========================================== -->
 
-    <link rel="stylesheet" href="style.css">
+<script>
+
+    try {
+
+        if (
+            localStorage.getItem(
+                "menuRecolhido"
+            ) === "true"
+        ) {
+
+            document.documentElement.classList.add(
+                "menu-inicial-recolhido"
+            );
+
+        }
+
+    } catch (erro) {
+
+        console.warn(
+            "Não foi possível restaurar a preferência do menu."
+        );
+
+    }
+
+</script>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+    rel="stylesheet"
+>
+
+<link rel="stylesheet" href="style.css">
 
     <link
         rel="icon"
