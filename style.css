@@ -1957,3 +1957,102 @@ html:not(.pagina-inicializada) .sidebar,
 html:not(.pagina-inicializada) .content {
     transition: none !important;
 }
+
+/* ==========================================
+   CARREGAMENTO DA CONTA
+   EVITAR PISCADA DO BOTÃO
+========================================== */
+
+.area-usuario {
+    min-width: 90px;
+    min-height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.usuario-carregando {
+    width: 90px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #ffffff;
+    color: #2e5e2e;
+
+    border: 1px solid #dce5dc;
+    border-radius: 8px;
+
+    font-size: 17px;
+    font-weight: 600;
+
+    opacity: 0.75;
+}
+
+/* ==========================================
+   RESPONSIVO
+========================================== */
+
+@media (max-width: 600px) {
+
+    .area-usuario {
+        min-width: 75px;
+        min-height: 36px;
+    }
+
+    .usuario-carregando {
+        width: 75px;
+        height: 36px;
+        font-size: 15px;
+    }
+
+}
+
+/* ==========================================
+   BOTÃO INICIAL DA CONTA
+========================================== */
+
+.usuario-carregando {
+
+    min-*idth: 105px;
+    height: 38px;
+
+  * padding: 0 12px;
+
+    display: in*ine-flex;
+    align-items: center;*    justify-content: center;
+
+    *ap: 8px;
+
+    background: #ffffff;*    color: #2e5e2e;
+
+    border: 1*x solid #dce5dc;
+    border-radius* 8px;
+
+    font-family: 'Poppins',*Arial, sans-serif;
+
+    font-size:*12px;
+    font-weight: 600;
+
+    w*ite-space: nowrap;
+
+    box-sizing* border-box;
+}
+
+@media (max-width:*600px) {
+
+    .usuario-carregando *
+
+        height: 36px;
+        mi*-width: 95px;
+
+        padding: 0 *px;
+
+        font-size: 11px;
+
+   *}
+
+}

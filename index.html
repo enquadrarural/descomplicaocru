@@ -142,19 +142,56 @@
             Descomplica o Crédito Rural
         </h1>
 
-        <div
+<div
     id="areaUsuario"
     class="area-usuario">
 
     <div
         class="usuario-carregando"
         role="status"
-        aria-label="Carregando conta"
+        aria-label="Verificando conta"
     >
-        👤
+        👤 <span id="textoUsuarioInicial">Entrar</span>
     </div>
 
 </div>
+
+<script>
+    (function () {
+
+        let estado = "visitante";
+
+        try {
+
+            estado =
+                localStorage.getItem(
+                    "ultimoEstadoConta"
+                ) || "visitante";
+
+        } catch (erro) {
+
+            console.warn(
+                "Não foi possível consultar o estado visual."
+            );
+
+        }
+
+        const texto =
+            document.getElementById(
+                "textoUsuarioInicial"
+            );
+
+        if (texto) {
+
+            texto.textContent =
+                estado === "logado"
+                    ? "Minha Conta"
+                    : "Entrar";
+
+        }
+
+    })();
+</script>
 
     </div>
 

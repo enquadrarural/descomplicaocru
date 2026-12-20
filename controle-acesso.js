@@ -83,14 +83,25 @@ const menuDownloads =
 window.logout =
 async function () {
 
-    try {
+await signOut(auth);
 
-        await signOut(auth);
+try {
 
-        window.location.href =
-            "index.html";
+    localStorage.setItem(
+        "ultimoEstadoConta",
+        "visitante"
+    );
 
-    }
+} catch (erro) {
+
+    console.warn(
+        "Não foi possível atualizar o estado visual da conta."
+    );
+
+}
+
+window.location.href =
+    "index.html";
 
     catch (erro) {
 
@@ -199,6 +210,23 @@ function configurarVisitante() {
     }
 
 }
+
+    /* SALVAR ESTADO VISUAL DO VISITANTE */
+
+    try {
+
+        localStorage.setItem(
+            "ultimoEstadoConta",
+            "visitante"
+        );
+
+    } catch (erro) {
+
+        console.warn(
+            "Não foi possível salvar o estado visual da conta."
+        );
+
+    }
 
 /* ==========================================
    MENU SUSPENSO DO USUÁRIO
@@ -730,6 +758,23 @@ if (menuDownloads) {
     }
 
 }
+
+    /* SALVAR ESTADO VISUAL DO USUÁRIO */
+
+    try {
+
+        localStorage.setItem(
+            "ultimoEstadoConta",
+            "logado"
+        );
+
+    } catch (erro) {
+
+        console.warn(
+            "Não foi possível salvar o estado visual da conta."
+        );
+
+    }
 
 /* ==========================================
    MONITORAR LOGIN
