@@ -1,112 +1,125 @@
+/* ==========================================
+   CONTROLE DE ACESSO
+   DESCOMPLICA O CRU
+========================================== */
+
 import {
     auth,
     db
-}
-from "./firebase-config.js";
+} from "./firebase-config.js";
 
 import {
     onAuthStateChanged,
     signOut
-}
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
     doc,
     getDoc
-}
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 /* ==========================================
    ELEMENTOS
 ========================================== */
 
 const areaUsuario =
-    document.getElementById(
-        "areaUsuario"
-    );
+    document.getElementById("areaUsuario");
 
 const menuEnquadramento =
-    document.getElementById(
-        "menuEnquadramento"
-    );
+    document.getElementById("menuEnquadramento");
 
 const menuCredIA =
-    document.getElementById(
-        "menuCredIA"
-    );
-
-const menuAdmin =
-    document.getElementById(
-        "menuAdmin"
-    );
-
-const btnHeroEnquadramento =
-    document.getElementById(
-        "btnHeroEnquadramento"
-    );
-
-const areaRestrita =
-    document.getElementById(
-        "areaRestrita"
-    );
-
-const conteudoProtegido =
-    document.getElementById(
-        "conteudoProtegido"
-    );
+    document.getElementById("menuCredIA");
 
 const menuEmpreendimento =
-    document.getElementById(
-        "menuEmpreendimento"
-    );
+    document.getElementById("menuEmpreendimento");
 
 const menuSimulador =
-    document.getElementById(
-        "menuSimulador"
-    );
+    document.getElementById("menuSimulador");
 
 const menuAmbiental =
-    document.getElementById(
-        "menuAmbiental"
-    );
+    document.getElementById("menuAmbiental");
 
 const menuDownloads =
-    document.getElementById(
-        "menuDownloads"
-    );
-	
+    document.getElementById("menuDownloads");
+
+const menuAdmin =
+    document.getElementById("menuAdmin");
+
+const btnHeroEnquadramento =
+    document.getElementById("btnHeroEnquadramento");
+
+const areaRestrita =
+    document.getElementById("areaRestrita");
+
+const conteudoProtegido =
+    document.getElementById("conteudoProtegido");
+
+/* ==========================================
+   CONFIGURAÇÕES
+========================================== */
+
+const moduloAtual =
+    document.body.dataset.modulo || "";
+
+const menusProtegidos = [
+    [menuEnquadramento, "enquadramento.html"],
+    [menuCredIA, "credia.html"],
+    [menuEmpreendimento, "empreendimento.html"],
+    [menuSimulador, "simulador.html"],
+    [menuAmbiental, "ambiental.html"],
+    [menuDownloads, "downloads.html"]
+];
+
+/* ==========================================
+   ESTADO VISUAL DA CONTA
+========================================== */
+
+function salvarEstadoVisual(estado) {
+
+    try {
+
+        localStorage.setItem(
+            "ultimoEstadoConta",
+            estado
+        );
+
+    } catch (erro) {
+
+        console.warn(
+            "Não foi possível salvar o estado visual.",
+            erro
+        );
+
+    }
+
+}
 
 /* ==========================================
    LOGOUT
 ========================================== */
 
-window.logout =
-async function () {
+window.logout = async function () {
 
-await signOut(auth);
+    try {
 
-try {
+        await signOut(auth);
 
-    localStorage.setItem(
-        "ultimoEstadoConta",
-        "visitante"
-    );
+        salvarEstadoVisual("visitante");
 
-} catch (erro) {
+        window.location.replace(
+            "index.html"
+        );
 
-    console.warn(
-        "Não foi possível atualizar o estado visual da conta."
-    );
-
-}
-
-window.location.href =
-    "index.html";
-
-    catch (erro) {
+    } catch (erro) {
 
         console.error(
+            "Erro ao sair da conta:",
             erro
+        );
+
+        alert(
+            "Não foi possível encerrar a sessão."
         );
 
     }
@@ -114,16 +127,92 @@ window.location.href =
 };
 
 /* ==========================================
+   BLOQUEAR MENUS
+========================================== */
+
+function bloquearMenus(destino = "login.html") {
+
+    menusProtegidos.forEach(([menu]) => {
+
+        if (!menu) {
+            return;
+        }
+
+        menu.classList.add(
+            "menu-bloqueado"
+        );
+
+        menu.onclick = (evento) => {
+
+            evento.preventDefault();
+
+            window.location.href = destino;
+
+        };
+
+    });
+
+    if (btnHeroEnquadramento) {
+
+        btnHeroEnquadramento.onclick = (evento) => {
+
+            evento.preventDefault();
+
+            window.location.href = destino;
+
+        };
+
+    }
+
+}
+
+/* ==========================================
+   LIBERAR MENUS
+========================================== */
+
+function liberarMenus() {
+
+    menusProtegidos.forEach(([menu, destino]) => {
+
+        if (!menu) {
+            return;
+        }
+
+        menu.classList.remove(
+            "menu-bloqueado"
+        );
+
+        menu.onclick = null;
+
+        menu.href = destino;
+
+    });
+
+    if (btnHeroEnquadramento) {
+
+        btnHeroEnquadramento.onclick = null;
+
+        btnHeroEnquadramento.href =
+            "enquadramento.html";
+
+    }
+
+}
+
+/* ==========================================
    VISITANTE
 ========================================== */
 
 function configurarVisitante() {
+
+    salvarEstadoVisual("visitante");
 
     if (areaUsuario) {
 
         areaUsuario.innerHTML = `
 
             <button
+                type="button"
                 id="btnLogin"
                 class="btn-login"
                 onclick="window.location.href='login.html'"
@@ -137,71 +226,25 @@ function configurarVisitante() {
 
     if (menuAdmin) {
 
-        menuAdmin.style.display =
-            "none";
+        menuAdmin.style.display = "none";
 
     }
 
-    [
-        menuEnquadramento,
-        menuCredIA,
-        menuEmpreendimento,
-        menuSimulador,
-        menuAmbiental,
-        menuDownloads
-    ].forEach(menu => {
-
-        if (!menu) return;
-
-        menu.classList.add(
-            "menu-bloqueado"
-        );
-
-        menu.onclick = (e) => {
-
-            e.preventDefault();
-
-            window.location.href =
-                "login.html";
-
-        };
-
-    });
-
-    if (btnHeroEnquadramento) {
-
-        btnHeroEnquadramento.onclick =
-            (e) => {
-
-                e.preventDefault();
-
-                window.location.href =
-                    "login.html";
-
-            };
-
-    }
+    bloquearMenus();
 
     if (areaRestrita) {
 
-        areaRestrita.style.display =
-            "block";
+        areaRestrita.style.display = "block";
 
     }
 
     if (conteudoProtegido) {
 
-        conteudoProtegido.style.display =
-            "none";
+        conteudoProtegido.style.display = "none";
 
     }
 
-    const moduloAtual =
-        document.body.dataset.modulo;
-
-    if (
-        moduloAtual === "admin"
-    ) {
+    if (moduloAtual === "admin") {
 
         window.location.replace(
             "index.html"
@@ -210,23 +253,6 @@ function configurarVisitante() {
     }
 
 }
-
-    /* SALVAR ESTADO VISUAL DO VISITANTE */
-
-    try {
-
-        localStorage.setItem(
-            "ultimoEstadoConta",
-            "visitante"
-        );
-
-    } catch (erro) {
-
-        console.warn(
-            "Não foi possível salvar o estado visual da conta."
-        );
-
-    }
 
 /* ==========================================
    MENU SUSPENSO DO USUÁRIO
@@ -248,277 +274,83 @@ function configurarMenuUsuario() {
         return;
     }
 
-    botao.addEventListener("click", (evento) => {
+    function fecharMenu() {
 
-        evento.stopPropagation();
-
-        const abrir = dropdown.hidden;
-
-        dropdown.hidden = !abrir;
+        dropdown.hidden = true;
 
         botao.setAttribute(
             "aria-expanded",
-            String(abrir)
+            "false"
         );
 
-    });
+    }
 
-    document.addEventListener("click", (evento) => {
+    botao.addEventListener(
+        "click",
+        (evento) => {
 
-        if (
-            !botao.contains(evento.target) &&
-            !dropdown.contains(evento.target)
-        ) {
+            evento.stopPropagation();
 
-            dropdown.hidden = true;
+            const abrir = dropdown.hidden;
 
-            botao.setAttribute(
-                "aria-expanded",
-                "false"
-            );
-
-        }
-
-    });
-
-    document.addEventListener("keydown", (evento) => {
-
-        if (
-            evento.key === "Escape" &&
-            !dropdown.hidden
-        ) {
-
-            dropdown.hidden = true;
+            dropdown.hidden = !abrir;
 
             botao.setAttribute(
                 "aria-expanded",
-                "false"
+                String(abrir)
             );
 
-            botao.focus();
+        }
+    );
+
+    document.addEventListener(
+        "click",
+        (evento) => {
+
+            if (
+                !botao.contains(evento.target) &&
+                !dropdown.contains(evento.target)
+            ) {
+
+                fecharMenu();
+
+            }
 
         }
+    );
 
-    });
+    document.addEventListener(
+        "keydown",
+        (evento) => {
+
+            if (
+                evento.key === "Escape" &&
+                !dropdown.hidden
+            ) {
+
+                fecharMenu();
+
+                botao.focus();
+
+            }
+
+        }
+    );
 
 }
 
 /* ==========================================
-   USUÁRIO LOGADO
+   EXIBIR USUÁRIO NO CABEÇALHO
 ========================================== */
 
-async function configurarUsuario(
-    user
+function exibirMenuUsuario(
+    nomeUsuario,
+    informacaoPlano
 ) {
 
-    let nomeUsuario =
-        user.email;
-
-    let informacaoPlano =
-        "";
-
-    let perfil =
-        "usuario";
-
-    let status =
-        "ativo";
-
-    let trialExpirado =
-        false;
-
-    try {
-
-        const usuarioRef =
-            doc(
-                db,
-                "usuarios",
-                user.uid
-            );
-
-        const usuarioSnap =
-            await getDoc(
-                usuarioRef
-            );
-
-        if (
-            usuarioSnap.exists()
-        ) {
-
-            const dados =
-    usuarioSnap.data();
-
-console.log(
-    "Dados Firestore:",
-    dados
-);
-
-console.log(
-    "Perfil Firestore:",
-    dados.perfil
-);
-
-console.log(
-    "Menu Admin:",
-    menuAdmin
-);
-
-            perfil =
-                dados.perfil || "usuario";
-
-            status =
-                dados.status || "ativo";
-
-            if (menuAdmin) {
-
-                menuAdmin.style.display =
-                    "none";
-
-            }
-
-            if (
-                dados.nome &&
-                dados.nome.trim() !== ""
-            ) {
-
-                nomeUsuario =
-                    dados.nome;
-
-            }
-
-            /* ==========================
-               MASTER
-            ========================== */
-
-            if (
-                perfil === "master"
-            ) {
-
-                informacaoPlano =
-                    "⭐ Master";
-
-                if (menuAdmin) {
-
-                    menuAdmin.style.display =
-                        "flex";
-
-                }
-
-            }
-
-            /* ==========================
-               TRIAL
-            ========================== */
-
-/* ==========================
-   MENSAL
-========================== */
-
-else if (
-    dados.plano === "mensal"
-) {
-
-    informacaoPlano =
-        "📆 Plano Mensal";
-
-}
-
-/* ==========================
-   ANUAL
-========================== */
-
-else if (
-    dados.plano === "anual"
-) {
-
-    informacaoPlano =
-        "📅 Plano Anual";
-
-}
-
-/* ==========================
-   TRIAL
-========================== */
-
-else if (
-    dados.plano === "trial"
-) {
-
-    const hoje =
-        new Date();
-
-    const dataFim =
-        dados.trialFim
-            ? dados.trialFim.toDate()
-            : hoje;
-
-    const diasRestantes =
-        Math.max(
-            0,
-            Math.ceil(
-                (
-                    dataFim -
-                    hoje
-                )
-                /
-                (
-                    1000 *
-                    60 *
-                    60 *
-                    24
-                )
-            )
-        );
-
-    if (
-        diasRestantes <= 0
-    ) {
-
-        trialExpirado =
-            true;
-
-        informacaoPlano =
-            "⚠ Trial Expirado";
-
+    if (!areaUsuario) {
+        return;
     }
-
-    else {
-
-        informacaoPlano =
-            `🕒 Trial: ${diasRestantes} dias restantes`;
-
-    }
-
-}
-
-else {
-
-    informacaoPlano =
-        "✅ Usuário Ativo";
-
-}
-
-        }
-
-    }
-
-    catch (erro) {
-
-        console.error(
-            "Erro ao buscar usuário:",
-            erro
-        );
-
-    }
-
-    /* ==========================
-       TOPO
-    ========================== */
-
-/* ==========================================
-   TOPO - MENU DO USUÁRIO
-========================================== */
-
-if (areaUsuario) {
 
     areaUsuario.innerHTML = `
 
@@ -528,12 +360,23 @@ if (areaUsuario) {
                 type="button"
                 id="btnMenuUsuario"
                 class="btn-usuario"
+                aria-label="Abrir menu da conta"
                 aria-expanded="false"
                 aria-controls="menuUsuarioDropdown"
             >
-                <span class="icone-usuario">👤</span>
-                <span>Minha Conta</span>
-                <span class="seta-usuario">▼</span>
+
+                <span class="icone-usuario">
+                    👤
+                </span>
+
+                <span>
+                    Minha Conta
+                </span>
+
+                <span class="seta-usuario">
+                    ▼
+                </span>
+
             </button>
 
             <div
@@ -579,169 +422,314 @@ if (areaUsuario) {
 
     document.getElementById(
         "nomeUsuarioMenu"
-    ).textContent = nomeUsuario || "Usuário";
+    ).textContent =
+        nomeUsuario || "Usuário";
 
     document.getElementById(
         "planoUsuarioMenu"
-    ).textContent = informacaoPlano || "";
+    ).textContent =
+        informacaoPlano || "";
 
     configurarMenuUsuario();
 
 }
 
-    /* ==========================
-       VERIFICAR MÓDULO PROTEGIDO
-    ========================== */
+/* ==========================================
+   EXIBIR BLOQUEIO
+========================================== */
 
-    const moduloAtual =
-        document.body.dataset.modulo;
+function exibirBloqueio(mensagem) {
 
-if (
+    bloquearMenus("index.html");
 
-    moduloAtual === "admin" &&
+    if (areaRestrita) {
 
-    perfil !== "master"
+        areaRestrita.style.display = "block";
 
-) {
+        areaRestrita.innerHTML = `
 
-    window.location.replace(
-        "index.html"
-    );
+            <h2>
+                🔒 Acesso Bloqueado
+            </h2>
 
-    return;
+            <p style="margin-top:15px;">
+                ${mensagem}
+            </p>
+
+            <p style="margin-top:10px;">
+                Entre em contato para ativar
+                ou regularizar sua assinatura.
+            </p>
+
+        `;
+
+    }
+
+    if (conteudoProtegido) {
+
+        conteudoProtegido.style.display = "none";
+
+    }
 
 }
 
-const bloquearModulo =
+/* ==========================================
+   USUÁRIO LOGADO
+========================================== */
 
-    perfil !== "master" &&
+async function configurarUsuario(user) {
 
-    moduloAtual &&
+    salvarEstadoVisual("logado");
 
-    status !== "ativo";
+    if (menuAdmin) {
 
-    if (
-        bloquearModulo
-    ) {
+        menuAdmin.style.display = "none";
 
-        if (areaRestrita) {
+    }
 
-            areaRestrita.style.display =
-                "block";
+    let nomeUsuario =
+        user.email || "Usuário";
 
-            areaRestrita.innerHTML = `
+    let informacaoPlano =
+        "Verificando assinatura...";
 
-                <h2>
-                    🔒 Acesso Bloqueado
-                </h2>
+    let perfil = "usuario";
 
-                <p style="margin-top:15px;">
+    let status = "inativo";
 
-                    Seu período de avaliação
-                    expirou.
+    let plano = "";
 
-                </p>
+    let trialExpirado = false;
 
-                <p style="margin-top:10px;">
+    let cadastroValido = false;
 
-                    Entre em contato para
-                    ativar uma assinatura
-                    e continuar utilizando
-                    o sistema.
+    try {
 
-                </p>
+        const usuarioRef =
+            doc(
+                db,
+                "usuarios",
+                user.uid
+            );
 
-            `;
+        const usuarioSnap =
+            await getDoc(usuarioRef);
+
+        if (usuarioSnap.exists()) {
+
+            cadastroValido = true;
+
+            const dados =
+                usuarioSnap.data();
+
+            perfil = String(
+                dados.perfil || "usuario"
+            ).toLowerCase();
+
+            status = String(
+                dados.status || "inativo"
+            ).toLowerCase();
+
+            plano = String(
+                dados.plano || ""
+            ).toLowerCase();
+
+            if (
+                typeof dados.nome === "string" &&
+                dados.nome.trim() !== ""
+            ) {
+
+                nomeUsuario =
+                    dados.nome.trim();
+
+            }
+
+            /* MASTER */
+
+            if (perfil === "master") {
+
+                informacaoPlano =
+                    "⭐ Master";
+
+            }
+
+            /* MENSAL */
+
+            else if (plano === "mensal") {
+
+                informacaoPlano =
+                    "📆 Plano Mensal";
+
+            }
+
+            /* ANUAL */
+
+            else if (plano === "anual") {
+
+                informacaoPlano =
+                    "📅 Plano Anual";
+
+            }
+
+            /* TRIAL */
+
+            else if (plano === "trial") {
+
+                let dataFim = null;
+
+                if (
+                    dados.trialFim &&
+                    typeof dados.trialFim.toDate === "function"
+                ) {
+
+                    dataFim =
+                        dados.trialFim.toDate();
+
+                }
+
+                if (
+                    !dataFim ||
+                    dataFim.getTime() <= Date.now()
+                ) {
+
+                    trialExpirado = true;
+
+                    informacaoPlano =
+                        "⚠ Trial Expirado";
+
+                } else {
+
+                    const diasRestantes =
+                        Math.max(
+                            1,
+                            Math.ceil(
+                                (
+                                    dataFim.getTime() -
+                                    Date.now()
+                                ) /
+                                86400000
+                            )
+                        );
+
+                    informacaoPlano =
+                        `🕒 Trial: ${diasRestantes} dias restantes`;
+
+                }
+
+            }
+
+            else {
+
+                informacaoPlano =
+                    "⚠ Plano não definido";
+
+            }
+
+        } else {
+
+            informacaoPlano =
+                "⚠ Cadastro não encontrado";
 
         }
 
-        if (conteudoProtegido) {
+    } catch (erro) {
 
-            conteudoProtegido.style.display =
-                "none";
+        console.error(
+            "Erro ao buscar usuário:",
+            erro
+        );
+
+        informacaoPlano =
+            "⚠ Erro ao verificar assinatura";
+
+    }
+
+    /* CABEÇALHO */
+
+    exibirMenuUsuario(
+        nomeUsuario,
+        informacaoPlano
+    );
+
+    /* ADMINISTRAÇÃO */
+
+    if (moduloAtual === "admin") {
+
+        if (
+            !cadastroValido ||
+            perfil !== "master"
+        ) {
+
+            window.location.replace(
+                "index.html"
+            );
+
+            return;
 
         }
+
+    }
+
+    /* VERIFICAR PERMISSÕES */
+
+    const acessoLiberado =
+        cadastroValido &&
+        (
+            perfil === "master" ||
+            (
+                status === "ativo" &&
+                !trialExpirado &&
+                (
+                    plano === "mensal" ||
+                    plano === "anual" ||
+                    plano === "trial"
+                )
+            )
+        );
+
+    if (!acessoLiberado) {
+
+        let mensagem =
+            "Sua conta não possui uma assinatura ativa.";
+
+        if (!cadastroValido) {
+
+            mensagem =
+                "Não foi possível validar seu cadastro.";
+
+        } else if (trialExpirado) {
+
+            mensagem =
+                "Seu período de avaliação expirou.";
+
+        } else if (status !== "ativo") {
+
+            mensagem =
+                "Sua conta está inativa ou bloqueada.";
+
+        }
+
+        exibirBloqueio(mensagem);
 
         return;
 
     }
 
-    /* ==========================
-       LIBERAR MÓDULOS
-    ========================== */
+    /* MOSTRAR ADMIN APENAS PARA MASTER */
 
-    if (menuEnquadramento) {
+    if (
+        perfil === "master" &&
+        menuAdmin
+    ) {
 
-        menuEnquadramento.classList.remove(
-            "menu-bloqueado"
-        );
-
-        menuEnquadramento.href =
-            "enquadramento.html";
+        menuAdmin.style.display =
+            "flex";
 
     }
 
-    if (menuCredIA) {
+    /* LIBERAR MÓDULOS */
 
-        menuCredIA.classList.remove(
-            "menu-bloqueado"
-        );
-
-        menuCredIA.href =
-            "credia.html";
-
-    }
-	
-	if (menuEmpreendimento) {
-
-    menuEmpreendimento.classList.remove(
-        "menu-bloqueado"
-    );
-
-    menuEmpreendimento.href =
-        "empreendimento.html";
-
-}
-
-if (menuSimulador) {
-
-    menuSimulador.classList.remove(
-        "menu-bloqueado"
-    );
-
-    menuSimulador.href =
-        "simulador.html";
-
-}
-
-if (menuAmbiental) {
-
-    menuAmbiental.classList.remove(
-        "menu-bloqueado"
-    );
-
-    menuAmbiental.href =
-        "ambiental.html";
-
-}
-
-if (menuDownloads) {
-
-    menuDownloads.classList.remove(
-        "menu-bloqueado"
-    );
-
-    menuDownloads.href =
-        "downloads.html";
-
-}
-
-    if (btnHeroEnquadramento) {
-
-        btnHeroEnquadramento.href =
-            "enquadramento.html";
-
-    }
+    liberarMenus();
 
     if (areaRestrita) {
 
@@ -759,47 +747,23 @@ if (menuDownloads) {
 
 }
 
-    /* SALVAR ESTADO VISUAL DO USUÁRIO */
-
-    try {
-
-        localStorage.setItem(
-            "ultimoEstadoConta",
-            "logado"
-        );
-
-    } catch (erro) {
-
-        console.warn(
-            "Não foi possível salvar o estado visual da conta."
-        );
-
-    }
-
 /* ==========================================
    MONITORAR LOGIN
 ========================================== */
 
 onAuthStateChanged(
-
     auth,
-
     async (user) => {
 
         if (user) {
 
-            await configurarUsuario(
-                user
-            );
+            await configurarUsuario(user);
 
-        }
-
-        else {
+        } else {
 
             configurarVisitante();
 
         }
 
     }
-
 );
