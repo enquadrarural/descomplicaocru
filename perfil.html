@@ -2,7 +2,6 @@
 <html lang="pt-BR">
 
 <head>
-
     <meta charset="UTF-8">
 
     <meta name="viewport"
@@ -10,42 +9,31 @@
 
     <title>Meu Perfil - Descomplica o CRU</title>
 
-<!-- ==========================================
-     RESTAURAR MENU ANTES DE EXIBIR A PÁGINA
-========================================== -->
+    <!-- RESTAURAR MENU ANTES DA EXIBIÇÃO -->
 
-<script>
-
-    try {
-
-        if (
-            localStorage.getItem(
-                "menuRecolhido"
-            ) === "true"
-        ) {
-
-            document.documentElement.classList.add(
-                "menu-inicial-recolhido"
+    <script>
+        try {
+            if (
+                localStorage.getItem("menuRecolhido") === "true"
+            ) {
+                document.documentElement.classList.add(
+                    "menu-inicial-recolhido"
+                );
+            }
+        } catch (erro) {
+            console.warn(
+                "Não foi possível restaurar a preferência do menu.",
+                erro
             );
-
         }
+    </script>
 
-    } catch (erro) {
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet"
+    >
 
-        console.warn(
-            "Não foi possível restaurar a preferência do menu."
-        );
-
-    }
-
-</script>
-
-<link
-    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
-    rel="stylesheet"
->
-
-<link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css">
 
     <link
         rel="icon"
@@ -79,7 +67,7 @@
             height: 65px;
             border-radius: 50%;
             background: #0f766e;
-            color: white;
+            color: #ffffff;
 
             display: flex;
             align-items: center;
@@ -101,13 +89,13 @@
         }
 
         /* ==========================================
-           GRID
+           GRID E CAMPOS
         ========================================== */
 
         .perfil-grid {
             display: grid;
             grid-template-columns:
-                repeat(auto-fit, minmax(220px, 1fr));
+                repeat(auto-fit, minmax(min(100%, 220px), 1fr));
             gap: 15px;
         }
 
@@ -135,14 +123,10 @@
             overflow-wrap: anywhere;
         }
 
-        /* ==========================================
-           CAMPOS EDITÁVEIS
-        ========================================== */
-
-        .perfil-campo input {
+        .perfil-campo input,
+        .perfil-campo select {
             width: 100%;
             height: 40px;
-
             padding: 8px 10px;
 
             border: 1px solid transparent;
@@ -155,22 +139,26 @@
             font-size: 14px;
             font-weight: 600;
 
-            outline: none;
+            box-sizing: border-box;
         }
 
-        .perfil-campo input[readonly] {
+        .perfil-campo input[readonly],
+        .perfil-campo select:disabled {
             cursor: default;
+            opacity: 1;
+            -webkit-text-fill-color: #2e5e2e;
         }
 
-        .perfil-campo input:not([readonly]) {
+        .perfil-campo input:not([readonly]),
+        .perfil-campo select:not(:disabled) {
             background: #ffffff;
             border-color: #16a085;
-            color: #2f3e2f;
         }
 
-        .perfil-campo input:not([readonly]):focus {
-            box-shadow:
-                0 0 0 3px rgba(22,160,133,0.15);
+        .perfil-campo input:focus-visible,
+        .perfil-campo select:focus-visible {
+            outline: 3px solid rgba(22,160,133,0.25);
+            outline-offset: 2px;
         }
 
         /* ==========================================
@@ -192,7 +180,8 @@
             text-decoration: none;
         }
 
-        .perfil-acoes [hidden] {
+        .perfil-acoes [hidden],
+        #dadosPerfil[hidden] {
             display: none !important;
         }
 
@@ -235,10 +224,6 @@
             line-height: 1.6;
         }
 
-        #dadosPerfil[hidden] {
-            display: none;
-        }
-
         /* ==========================================
            RESPONSIVO
         ========================================== */
@@ -253,6 +238,10 @@
                 width: 50px;
                 height: 50px;
                 font-size: 22px;
+            }
+
+            .perfil-cabecalho {
+                gap: 12px;
             }
 
             .perfil-grid {
@@ -277,6 +266,7 @@
             type="button"
             class="toggle-menu"
             onclick="toggleMenu()"
+            aria-label="Recolher ou expandir menu"
         >
             ☰
         </button>
@@ -341,60 +331,54 @@
 
             <div class="topo-sistema">
 
-                <h1>
-                    👤 Meu Perfil
-                </h1>
+                <h1>👤 Meu Perfil</h1>
 
-<div
-    id="areaUsuario"
-    class="area-usuario">
+                <div
+                    id="areaUsuario"
+                    class="area-usuario"
+                >
 
-    <div
-        class="usuario-carregando"
-        role="status"
-        aria-label="Verificando conta"
-    >
-        👤 <span id="textoUsuarioInicial">Entrar</span>
-    </div>
+                    <div
+                        class="usuario-carregando"
+                        role="status"
+                        aria-label="Carregando conta"
+                    >
+                        👤 <span id="textoUsuarioInicial">Entrar</span>
+                    </div>
 
-</div>
+                </div>
 
-<script>
-    (function () {
+                <script>
+                    (function () {
 
-        let estado = "visitante";
+                        let estado = "visitante";
 
-        try {
+                        try {
+                            estado =
+                                localStorage.getItem(
+                                    "ultimoEstadoConta"
+                                ) || "visitante";
+                        } catch (erro) {
+                            console.warn(
+                                "Não foi possível consultar o estado visual.",
+                                erro
+                            );
+                        }
 
-            estado =
-                localStorage.getItem(
-                    "ultimoEstadoConta"
-                ) || "visitante";
+                        const texto =
+                            document.getElementById(
+                                "textoUsuarioInicial"
+                            );
 
-        } catch (erro) {
+                        if (texto) {
+                            texto.textContent =
+                                estado === "logado"
+                                    ? "Minha Conta"
+                                    : "Entrar";
+                        }
 
-            console.warn(
-                "Não foi possível consultar o estado visual."
-            );
-
-        }
-
-        const texto =
-            document.getElementById(
-                "textoUsuarioInicial"
-            );
-
-        if (texto) {
-
-            texto.textContent =
-                estado === "logado"
-                    ? "Minha Conta"
-                    : "Entrar";
-
-        }
-
-    })();
-</script>
+                    })();
+                </script>
 
             </div>
 
@@ -453,19 +437,14 @@
 
                         <div class="perfil-cabecalho">
 
-                            <div class="perfil-avatar">
-                                👤
-                            </div>
+                            <div class="perfil-avatar">👤</div>
 
                             <div>
-
                                 <h2>Dados Pessoais</h2>
-
                                 <p>
                                     Informações cadastrais
                                     da sua conta.
                                 </p>
-
                             </div>
 
                         </div>
@@ -510,7 +489,7 @@
                                 <div class="perfil-campo">
 
                                     <label for="editarTelefone">
-                                        Telefone
+                                        Telefone / WhatsApp
                                     </label>
 
                                     <input
@@ -518,6 +497,122 @@
                                         id="editarTelefone"
                                         maxlength="20"
                                         autocomplete="tel"
+                                        readonly
+                                    >
+
+                                </div>
+
+                                <div class="perfil-campo">
+
+                                    <label for="editarProfissao">
+                                        Profissão / Área de Atuação
+                                    </label>
+
+                                    <select
+                                        id="editarProfissao"
+                                        disabled
+                                    >
+                                        <option value="">
+                                            Não informado
+                                        </option>
+                                        <option value="Gerente de Crédito Rural">
+                                            Gerente de Crédito Rural
+                                        </option>
+                                        <option value="Projetista de Crédito Rural">
+                                            Projetista de Crédito Rural
+                                        </option>
+                                        <option value="Consultor Agropecuário">
+                                            Consultor Agropecuário
+                                        </option>
+                                        <option value="Técnico Agrícola">
+                                            Técnico Agrícola
+                                        </option>
+                                        <option value="Engenheiro Agrônomo">
+                                            Engenheiro Agrônomo
+                                        </option>
+                                        <option value="Médico Veterinário">
+                                            Médico Veterinário
+                                        </option>
+                                        <option value="Correspondente Bancário">
+                                            Correspondente Bancário
+                                        </option>
+                                        <option value="Produtor Rural">
+                                            Produtor Rural
+                                        </option>
+                                        <option value="Outros">
+                                            Outros
+                                        </option>
+                                    </select>
+
+                                </div>
+
+                                <div class="perfil-campo">
+
+                                    <label for="editarCidade">
+                                        Cidade
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="editarCidade"
+                                        maxlength="100"
+                                        readonly
+                                    >
+
+                                </div>
+
+                                <div class="perfil-campo">
+
+                                    <label for="editarUF">
+                                        Estado (UF)
+                                    </label>
+
+                                    <select
+                                        id="editarUF"
+                                        disabled
+                                    >
+                                        <option value="">Não informado</option>
+                                        <option value="AC">AC</option>
+                                        <option value="AL">AL</option>
+                                        <option value="AP">AP</option>
+                                        <option value="AM">AM</option>
+                                        <option value="BA">BA</option>
+                                        <option value="CE">CE</option>
+                                        <option value="DF">DF</option>
+                                        <option value="ES">ES</option>
+                                        <option value="GO">GO</option>
+                                        <option value="MA">MA</option>
+                                        <option value="MT">MT</option>
+                                        <option value="MS">MS</option>
+                                        <option value="MG">MG</option>
+                                        <option value="PA">PA</option>
+                                        <option value="PB">PB</option>
+                                        <option value="PR">PR</option>
+                                        <option value="PE">PE</option>
+                                        <option value="PI">PI</option>
+                                        <option value="RJ">RJ</option>
+                                        <option value="RN">RN</option>
+                                        <option value="RS">RS</option>
+                                        <option value="RO">RO</option>
+                                        <option value="RR">RR</option>
+                                        <option value="SC">SC</option>
+                                        <option value="SP">SP</option>
+                                        <option value="SE">SE</option>
+                                        <option value="TO">TO</option>
+                                    </select>
+
+                                </div>
+
+                                <div class="perfil-campo">
+
+                                    <label for="editarEmpresa">
+                                        Empresa / Instituição
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="editarEmpresa"
+                                        maxlength="150"
                                         readonly
                                     >
 
@@ -573,19 +668,14 @@
 
                         <div class="perfil-cabecalho">
 
-                            <div class="perfil-avatar">
-                                💳
-                            </div>
+                            <div class="perfil-avatar">💳</div>
 
                             <div>
-
                                 <h2>Minha Assinatura</h2>
-
                                 <p>
                                     Informações do seu plano
                                     e acesso à plataforma.
                                 </p>
-
                             </div>
 
                         </div>
@@ -596,9 +686,7 @@
 
                                 <span>Plano Contratado</span>
 
-                                <strong id="perfilPlano">
-                                    -
-                                </strong>
+                                <strong id="perfilPlano">-</strong>
 
                             </div>
 
@@ -606,9 +694,7 @@
 
                                 <span>Status da Conta</span>
 
-                                <strong id="perfilStatus">
-                                    -
-                                </strong>
+                                <strong id="perfilStatus">-</strong>
 
                             </div>
 
@@ -634,19 +720,14 @@
 
                         <div class="perfil-cabecalho">
 
-                            <div class="perfil-avatar">
-                                🔐
-                            </div>
+                            <div class="perfil-avatar">🔐</div>
 
                             <div>
-
                                 <h2>Segurança da Conta</h2>
-
                                 <p>
                                     Gerencie sua senha
                                     e o acesso à plataforma.
                                 </p>
-
                             </div>
 
                         </div>
@@ -693,11 +774,7 @@
         </main>
 
         <footer>
-
-            <p>
-                © 2026 — Descomplica o CRU
-            </p>
-
+            <p>© 2026 — Descomplica o CRU</p>
         </footer>
 
     </div>
@@ -722,7 +799,6 @@
 
         import {
             onAuthStateChanged,
-            signOut,
             updateProfile,
             verifyBeforeUpdateEmail,
             sendPasswordResetEmail,
@@ -736,7 +812,7 @@
         } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
         /* ==========================================
-           ELEMENTOS
+           ELEMENTOS E ESTADO
         ========================================== */
 
         const elemento = (id) =>
@@ -744,6 +820,19 @@
 
         let usuarioAtual = null;
         let dadosAtuais = null;
+
+        const camposTexto = [
+            "editarNome",
+            "editarEmail",
+            "editarTelefone",
+            "editarCidade",
+            "editarEmpresa"
+        ];
+
+        const camposSelecao = [
+            "editarProfissao",
+            "editarUF"
+        ];
 
         /* ==========================================
            FORMATAR DATA
@@ -762,15 +851,11 @@
                         ? valor.toDate()
                         : new Date(valor);
 
-                if (
-                    Number.isNaN(data.getTime())
-                ) {
+                if (Number.isNaN(data.getTime())) {
                     return "-";
                 }
 
-                return data.toLocaleDateString(
-                    "pt-BR"
-                );
+                return data.toLocaleDateString("pt-BR");
 
             } catch (erro) {
 
@@ -791,8 +876,7 @@
 
         function preencherCampo(id, valor) {
 
-            const campo =
-                elemento(id);
+            const campo = elemento(id);
 
             if (!campo) {
                 return;
@@ -813,26 +897,46 @@
 
         function ativarEdicao(ativo) {
 
-            const campos = [
-                "editarNome",
-                "editarEmail",
-                "editarTelefone"
-            ];
-
-            campos.forEach(id => {
-
+            camposTexto.forEach(id => {
                 elemento(id).readOnly = !ativo;
-
             });
 
-            elemento("btnEditarDados").hidden =
-                ativo;
+            camposSelecao.forEach(id => {
+                elemento(id).disabled = !ativo;
+            });
 
-            elemento("btnSalvarDados").hidden =
-                !ativo;
+            elemento("btnEditarDados").hidden = ativo;
+            elemento("btnSalvarDados").hidden = !ativo;
+            elemento("btnCancelarEdicao").hidden = !ativo;
 
-            elemento("btnCancelarEdicao").hidden =
-                !ativo;
+        }
+
+        /* ==========================================
+           PREENCHER FORMULÁRIO
+        ========================================== */
+
+        function preencherFormulario(user, dados) {
+
+            elemento("editarNome").value =
+                dados.nome || user.displayName || "";
+
+            elemento("editarEmail").value =
+                user.email || dados.email || "";
+
+            elemento("editarTelefone").value =
+                dados.telefone || "";
+
+            elemento("editarProfissao").value =
+                dados.profissao || "";
+
+            elemento("editarCidade").value =
+                dados.cidade || "";
+
+            elemento("editarUF").value =
+                dados.uf || "";
+
+            elemento("editarEmpresa").value =
+                dados.empresa || "";
 
         }
 
@@ -846,16 +950,10 @@
                 return;
             }
 
-            elemento("editarNome").value =
-                dadosAtuais.nome ||
-                usuarioAtual.displayName ||
-                "";
-
-            elemento("editarEmail").value =
-                usuarioAtual.email || "";
-
-            elemento("editarTelefone").value =
-                dadosAtuais.telefone || "";
+            preencherFormulario(
+                usuarioAtual,
+                dadosAtuais
+            );
 
         }
 
@@ -865,11 +963,8 @@
 
         async function carregarPerfil(user) {
 
-            const estado =
-                elemento("estadoPerfil");
-
-            const dadosPerfil =
-                elemento("dadosPerfil");
+            const estado = elemento("estadoPerfil");
+            const dadosPerfil = elemento("dadosPerfil");
 
             dadosPerfil.hidden = true;
 
@@ -881,11 +976,7 @@
                 await reload(user);
 
                 const usuarioRef =
-                    doc(
-                        db,
-                        "usuarios",
-                        user.uid
-                    );
+                    doc(db, "usuarios", user.uid);
 
                 const usuarioSnap =
                     await getDoc(usuarioRef);
@@ -899,49 +990,28 @@
 
                 }
 
-                const dados =
-                    usuarioSnap.data();
+                const dados = usuarioSnap.data();
 
                 usuarioAtual = user;
                 dadosAtuais = dados;
 
-                /* DADOS PESSOAIS */
-
-                elemento("editarNome").value =
-                    dados.nome ||
-                    user.displayName ||
-                    "";
-
-                elemento("editarEmail").value =
-                    user.email ||
-                    dados.email ||
-                    "";
-
-                elemento("editarTelefone").value =
-                    dados.telefone || "";
-
+                preencherFormulario(user, dados);
                 ativarEdicao(false);
-
-                /* MINHA ASSINATURA */
 
                 preencherCampo(
                     "perfilPlano",
-                    dados.plano ||
-                    "Não informado"
+                    dados.plano || "Não informado"
                 );
 
                 preencherCampo(
                     "perfilStatus",
-                    dados.status ||
-                    "Não informado"
+                    dados.status || "Não informado"
                 );
 
                 preencherCampo(
                     "perfilVencimento",
                     dados.assinaturaFim
-                        ? formatarDataFirebase(
-                            dados.assinaturaFim
-                        )
+                        ? formatarDataFirebase(dados.assinaturaFim)
                         : "Não informado"
                 );
 
@@ -950,17 +1020,12 @@
                 estado.textContent =
                     "Informações da sua conta";
 
-                /* MENSAGEM APÓS RECARREGAR */
-
                 const mensagemSalva =
-                    sessionStorage.getItem(
-                        "mensagemPerfil"
-                    );
+                    sessionStorage.getItem("mensagemPerfil");
 
                 if (mensagemSalva) {
 
-                    estado.textContent =
-                        mensagemSalva;
+                    estado.textContent = mensagemSalva;
 
                     sessionStorage.removeItem(
                         "mensagemPerfil"
@@ -992,8 +1057,7 @@
 
                 ativarEdicao(true);
 
-                elemento("mensagemEdicao").textContent =
-                    "";
+                elemento("mensagemEdicao").textContent = "";
 
                 elemento("editarNome").focus();
 
@@ -1012,8 +1076,7 @@
 
                 ativarEdicao(false);
 
-                elemento("mensagemEdicao").textContent =
-                    "";
+                elemento("mensagemEdicao").textContent = "";
 
             }
         );
@@ -1028,30 +1091,37 @@
 
                 evento.preventDefault();
 
-                const user =
-                    auth.currentUser;
+                const user = auth.currentUser;
 
                 if (!user) {
 
-                    alert(
-                        "Faça login novamente."
-                    );
+                    elemento("mensagemEdicao").textContent =
+                        "Faça login novamente.";
 
                     return;
 
                 }
 
                 const nome =
-                    elemento("editarNome")
-                        .value.trim();
+                    elemento("editarNome").value.trim();
 
                 const email =
-                    elemento("editarEmail")
-                        .value.trim();
+                    elemento("editarEmail").value.trim();
 
                 const telefone =
-                    elemento("editarTelefone")
-                        .value.trim();
+                    elemento("editarTelefone").value.trim();
+
+                const profissao =
+                    elemento("editarProfissao").value;
+
+                const cidade =
+                    elemento("editarCidade").value.trim();
+
+                const uf =
+                    elemento("editarUF").value;
+
+                const empresa =
+                    elemento("editarEmpresa").value.trim();
 
                 const mensagem =
                     elemento("mensagemEdicao");
@@ -1075,17 +1145,17 @@
 
                 try {
 
-                    /* SALVAR NOME E TELEFONE */
+                    /* SALVAR DADOS NO FIRESTORE */
 
                     await updateDoc(
-                        doc(
-                            db,
-                            "usuarios",
-                            user.uid
-                        ),
+                        doc(db, "usuarios", user.uid),
                         {
                             nome,
-                            telefone
+                            telefone,
+                            profissao,
+                            cidade,
+                            uf,
+                            empresa
                         }
                     );
 
@@ -1094,7 +1164,11 @@
                     dadosAtuais = {
                         ...dadosAtuais,
                         nome,
-                        telefone
+                        telefone,
+                        profissao,
+                        cidade,
+                        uf,
+                        empresa
                     };
 
                     /* ATUALIZAR NOME NO AUTH */
@@ -1106,15 +1180,13 @@
                         }
                     );
 
-                    /* VERIFICAR ALTERAÇÃO DE E-MAIL */
+                    /* SOLICITAR ALTERAÇÃO DE E-MAIL */
 
                     const emailAtual =
-                        (user.email || "")
-                            .toLowerCase();
+                        (user.email || "").toLowerCase();
 
                     if (
-                        email.toLowerCase() !==
-                        emailAtual
+                        email.toLowerCase() !== emailAtual
                     ) {
 
                         await verifyBeforeUpdateEmail(
@@ -1126,13 +1198,11 @@
 
                     }
 
-                    /* MENSAGEM DE SUCESSO */
-
                     if (emailPendente) {
 
                         sessionStorage.setItem(
                             "mensagemPerfil",
-                            "Nome e telefone salvos. Enviamos um link de verificação para o novo e-mail. A alteração será concluída após a confirmação."
+                            "Dados salvos. Enviamos um link de confirmação para o novo e-mail. A alteração será concluída após a verificação."
                         );
 
                     } else {
@@ -1143,8 +1213,6 @@
                         );
 
                     }
-
-                    /* RECARREGAR A PÁGINA */
 
                     window.location.reload();
 
@@ -1157,7 +1225,7 @@
 
                     mensagem.textContent =
                         dadosSalvos
-                            ? "Nome e telefone foram salvos, mas não foi possível concluir a atualização do perfil ou solicitar a mudança de e-mail. Faça login novamente e tente outra vez."
+                            ? "Os dados cadastrais foram salvos, mas não foi possível concluir a atualização no Firebase Authentication ou solicitar a mudança de e-mail."
                             : "Não foi possível salvar os dados. Verifique suas permissões no Firestore.";
 
                 } finally {
@@ -1177,8 +1245,7 @@
             "click",
             async () => {
 
-                const user =
-                    auth.currentUser;
+                const user = auth.currentUser;
 
                 const mensagem =
                     elemento("mensagemSenha");
@@ -1234,24 +1301,14 @@
             "click",
             async () => {
 
-                try {
+                if (typeof window.logout === "function") {
 
-                    await signOut(auth);
+                    await window.logout();
 
-                    window.location.replace(
-                        "index.html"
-                    );
+                } else {
 
-                } catch (erro) {
-
-                    console.error(
-                        "Erro ao sair:",
-                        erro
-                    );
-
-                    alert(
-                        "Não foi possível encerrar a sessão."
-                    );
+                    elemento("mensagemSenha").textContent =
+                        "Não foi possível encerrar a sessão. Atualize a página e tente novamente.";
 
                 }
 
@@ -1270,8 +1327,7 @@
 
                 if (!user) {
 
-                    elemento("dadosPerfil").hidden =
-                        true;
+                    elemento("dadosPerfil").hidden = true;
 
                     return;
 
